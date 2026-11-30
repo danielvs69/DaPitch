@@ -1851,6 +1851,32 @@ async function shareSpeeltijdSummary() {
   );
 }
 
+async function checkSilentUpdate() {
+  try {
+    const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.version) {
+        // 1. Zet direct de juiste versie uit de JSON in het info-menu
+        const versionEl = document.getElementById('infoVersionText');
+        if (versionEl) {
+          versionEl.textContent = 'Version ' + data.version;
+        }
+
+        // 2. Check of de app stilletjes moet herladen voor een update
+        const localVersion = localStorage.getItem('dapitch_current_version');
+        if (!localVersion) {
+          localStorage.setItem('dapitch_current_version', data.version);
+        } else if (localVersion !== data.version) {
+          localStorage.setItem('dapitch_current_version', data.version);
+          window.location.reload(true);
+        }
+      }
+    }
+  } catch(e) {}
+}
+
+window.addEventListener('load', checkSilentUpdate);
 
 
 loadState();
