@@ -1160,6 +1160,66 @@ function closeModals(e) {
     document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
   }
 }
+function openFormationModal() {
+  if (!state.formationCategory) state.formationCategory = '11v11';
+  renderFormationModalList();
+  document.getElementById("formationModal").classList.add("open");
+}
+
+function setFormationCategory(cat) {
+  state.formationCategory = cat;
+  renderFormationModalList();
+}
+
+function renderFormationModalList() {
+  ['6v6', '8v8', '11v11', 'futsal'].forEach(c => {
+    const btn = document.getElementById(`catBtn-${c}`);
+    if (btn) btn.classList.toggle("active", c === state.formationCategory);
+  });
+
+  const listEl = document.getElementById("formationListContainer");
+  let items = [];
+
+  if (state.formationCategory === '6v6') {
+    items = [
+      { id: '6v6_221', name: '2-2-1' },
+      { id: '6v6_131', name: '1-3-1' },
+      { id: '6v6_212', name: '2-1-2' }
+    ];
+  } else if (state.formationCategory === '8v8') {
+    items = [
+      { id: '8v8_331', name: '3-3-1' },
+      { id: '8v8_322', name: '3-2-2' },
+      { id: '8v8_232', name: '2-3-2' }
+    ];
+  } else if (state.formationCategory === 'futsal') {
+    items = [
+      { id: 'futsal_40', name: '4-0 (Futsal 5v5)' },
+      { id: 'futsal_31', name: '3-1 (Futsal 5v5)' },
+      { id: 'futsal_22', name: '2-2 (Futsal 5v5)' },
+      { id: 'futsal_121', name: '1-2-1 (Futsal 5v5)' }
+    ];
+  } else {
+    items = [
+      { id: '11v11_433', name: '4-3-3' },
+      { id: '11v11_442', name: '4-4-2' },
+      { id: '11v11_4231', name: '4-2-3-1' }
+    ];
+  }
+
+  listEl.innerHTML = items.map(item => `
+    <button class="modal-btn ${state.formationType === item.id ? 'green' : ''}" style="margin-bottom:0;" onclick="applyFormation('${item.id}')">${item.name}</button>
+  `).join("");
+}
+
+function applyFormation(type) {
+  state.formationType = type;
+  applyStoredFormation();
+  syncActiveField();
+  saveState();
+  closeModals();
+  renderAll();
+}
 
 function closeWhatsNew() {
   document.getElementById("whatsNewModal").classList.remove("open");
