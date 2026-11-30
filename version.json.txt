@@ -1,6 +1,3 @@
 {
-  "version": "v3.4.4",
-  "name": "Selina",
-  "developer": "Daniel van Soest",
-  "updated": "2026-11-29"
+  "version": "2.9"
 }
