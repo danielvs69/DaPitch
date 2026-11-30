@@ -1145,15 +1145,7 @@ function closeModals(e) {
   }
 }
 
-function closeWhatsNew() {
-  document.getElementById("whatsNewModal").classList.remove("open");
-  localStorage.setItem("dapitch_whatsnew_v29", "true");
-}
 
-window.addEventListener('DOMContentLoaded', () => {
-  if (!localStorage.getItem("dapitch_whatsnew_v29")) {
-    document.getElementById("whatsNewModal").classList.add("open");
-  }
 });
 
 function renderAll() {
