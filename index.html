@@ -1229,7 +1229,7 @@ function handleLogoUpload(event) {
       ctx.drawImage(img, (180 - w) / 2, (180 - h) / 2, w, h);
       state.customLogo = canvas.toDataURL('image/png');
       saveState();
-      applyAppIcon();
+      
       document.getElementById("modalLogoPreview").innerHTML = getLogoHTML();
       renderAll();
     };
@@ -1238,15 +1238,6 @@ function handleLogoUpload(event) {
   reader.readAsDataURL(file);
 }
 
-function applyAppIcon() {
-  const link = document.getElementById('app-icon-link');
-  if (!link) return;
-  if (state.customLogo) {
-    link.href = state.customLogo;
-  } else {
-    link.href = "app-icon.png";
-  }
-}
 
 function buildTimelineData() {
   let homeS = 0;
@@ -1881,7 +1872,7 @@ window.addEventListener('load', checkSilentUpdate);
 
 
 loadState();
-applyAppIcon();
+
 renderAll();
 </script>
 <script>
