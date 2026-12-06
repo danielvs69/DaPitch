@@ -1875,20 +1875,7 @@ loadState();
 
 renderAll();
 </script>
-<script>
-  (function countAppUsage() {
-    const storageKey = "dapitch_app_counted_v29";
-    if (localStorage.getItem(storageKey)) return;
 
-    fetch("https://countapi.mileshilliard.com/api/v1/hit/dapitch-danielvs69-app-users")
-      .then(res => {
-        if (res.ok) {
-          localStorage.setItem(storageKey, "true");
-        }
-      })
-      .catch(() => {});
-  })();
-</script>
 
 </body>
 </html>
