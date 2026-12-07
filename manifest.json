@@ -25,25 +25,25 @@
   "screenshots": [
     {
       "src": "screenshot1.png",
-      "sizes": "280x560",
+      "sizes": "1189x2451",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
       "src": "screenshot2.png",
-      "sizes": "280x560",
+      "sizes": "1206x2481",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
       "src": "screenshot3.png",
-      "sizes": "280x560",
+      "sizes": "1206x2436",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
       "src": "screenshot4.png",
-      "sizes": "280x560",
+      "sizes": "1206x2436",
       "type": "image/png",
       "form_factor": "narrow"
     }
