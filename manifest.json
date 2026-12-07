@@ -1,5 +1,4 @@
 {
- 
   "name": "Da Pitch",
   "short_name": "Da Pitch",
   "description": "Lightning-fast sideline stopwatch, fair playing time tracker, and quick line-up rotation manager for football coaches.",
@@ -22,33 +21,31 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot1.png",
+      "sizes": "280x560",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "screenshot2.png",
+      "sizes": "280x560",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "screenshot3.png",
+      "sizes": "280x560",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "screenshot4.png",
+      "sizes": "280x560",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
   ]
-
-"screenshots": [
-  {
-    "src": "screenshot1.png",
-    "sizes": "280x560",
-    "type": "image/png",
-    "form_factor": "narrow"
-  },
-  {
-    "src": "screenshot2.png",
-    "sizes": "280x560",
-    "type": "image/png",
-    "form_factor": "narrow"
-  },
-  {
-    "src": "screenshot3.png",
-    "sizes": "280x560",
-    "type": "image/png",
-    "form_factor": "narrow"
-  },
-  {
-    "src": "screenshot4.png",
-    "sizes": "280x560",
-    "type": "image/png",
-    "form_factor": "narrow"
-  }
-]
-  
 }
