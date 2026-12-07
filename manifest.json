@@ -11,7 +11,7 @@
   "icons": [
     {
       "src": "app-icon.png",
-      "sizes": "192x192",
+      "sizes": "320x320",
       "type": "image/png",
       "purpose": "any maskable"
     },
