@@ -1,8 +1,11 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.dapitch.app",
-        "sha256_cert_fingerprints": ["27:C5:7F:D2:9B:F2:39:19:D1:AF:01:30:7D:80:64:97:D1:9C:06:A9:C2:41:50:7C:45:2D:EA:67:1C:7F:7E:6D"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.dapitch.app",
+      "sha256_cert_fingerprints":
+        ["16:3B:D0:8D:05:E9:D9:61:F2:E2:B5:F0:F7:0F:E5:8C:8E:34:C2:47:79:C8:04:5A:64:64:96:ED:2E:DC:61:74"]
+    }
+  }
+]
