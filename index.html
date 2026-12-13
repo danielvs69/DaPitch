@@ -440,6 +440,14 @@ function handleDeleteMatch(matchId) {
   renderStatsTab();
 }
 
+function handleDeleteAllMatches() {
+  if (!confirm("Delete all saved matches from season stats?")) return;
+  saveMatchHistory([]);
+  renderStatsTab();
+}
+
+
+ 
 function switchStatsSubTab(subTab) {
   activeStatsSubTab = subTab;
   document.getElementById("statsMatchView").style.display = subTab === "match" ? "block" : "none";
@@ -606,6 +614,9 @@ function renderSeasonView() {
   const avgFor = (totalGoalsFor / totalMatches).toFixed(1);
   const avgAgainst = (totalGoalsAgainst / totalMatches).toFixed(1);
 
+const totalFor = totalGoalsFor;
+const totalAgainst = totalGoalsAgainst;
+ 
   const sortedMinutes = Object.entries(minutesMap).sort((a, b) => b[1] - a[1]);
   const maxTotalMins = sortedMinutes.length > 0 ? Math.max(1, sortedMinutes[0][1]) : 1;
 
@@ -682,8 +693,30 @@ function renderSeasonView() {
       </div>
     </div>
 
+<div class="setup-card">
+      <div class="setup-step-label">2. Total Goals per Season</div>
+      <div class="avg-goals-bar">
+        <div class="avg-goal-item">
+          <div class="avg-goal-badge plus">+</div>
+          <div>
+            <div class="avg-goal-val">${totalFor}</div>
+            <div class="avg-goal-lbl">Scored</div>
+          </div>
+        </div>
+        <div style="width:1px;height:36px;background:#2c2c2e;"></div>
+        <div class="avg-goal-item">
+          <div class="avg-goal-badge minus">−</div>
+          <div>
+            <div class="avg-goal-val">${totalAgainst}</div>
+            <div class="avg-goal-lbl">Conceded</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
     <div class="setup-card">
-      <div class="setup-step-label">2. Avg Goals per Match</div>
+      <div class="setup-step-label">3. Avg Goals per Match</div>
       <div class="avg-goals-bar">
         <div class="avg-goal-item">
           <div class="avg-goal-badge plus">+</div>
@@ -704,25 +737,29 @@ function renderSeasonView() {
     </div>
 
     <div class="setup-card">
-      <div class="setup-step-label">3. Top 5 Scorers</div>
+      <div class="setup-step-label">4. Top 5 Scorers</div>
       ${renderTopList(topScorers, "No goals recorded yet")}
     </div>
 
     <div class="setup-card">
-      <div class="setup-step-label">4. Top 5 Assists</div>
+      <div class="setup-step-label">5. Top 5 Assists</div>
       ${renderTopList(topAssists, "No assists recorded yet")}
     </div>
 
     <div class="setup-card">
-      <div class="setup-step-label">5. Total Playing Time</div>
+      <div class="setup-step-label">6. Total Playing Time</div>
       ${totalMinutesHtml}
     </div>
 
-    <div class="setup-card">
-      <div class="setup-step-label">6. Saved Matches</div>
+<div class="setup-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
+        <div class="setup-step-label" style="margin-bottom:0;">7. Saved Matches</div>
+        <button type="button" class="circle-action btn-red" style="width:auto;height:30px;border-radius:8px;padding:0 10px;font-size:12px;font-weight:900;" onclick="handleDeleteAllMatches()">Delete All</button>
+      </div>
       ${historyRowsHtml}
     </div>
   `;
+
 }
 
 async function shareFullMatchStats() {
@@ -1266,7 +1303,7 @@ function renderSetupTab() {
         <div style="font-size:16px;font-weight:900;color:#ffffff;margin-bottom:10px;">About Da <span style="color:#4ade80;">Pitch</span></div>
         <img src="DanielDaPitch.png" alt="Daniel van Soest" style="width:108px;height:108px;border-radius:50%;object-fit:cover;border:2px solid #4ade80;margin:0 auto 10px;display:block;">
         <div style="font-size:14px;font-weight:800;color:#ffffff;margin-bottom:4px;">Developed by Daniel van Soest</div>
-        <div style="font-size:13px;font-weight:800;color:#a1a1aa;margin-bottom:12px;" id="setupVersionText">Version 2026.21.26</div>
+        <div style="font-size:13px;font-weight:800;color:#a1a1aa;margin-bottom:12px;" id="setupVersionText">Version 2026.12.40</div>
       </div>
 
       <div style="background:#18181b;border:1px solid #27272a;border-radius:10px;padding:10px 12px;">
