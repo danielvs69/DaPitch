@@ -32,17 +32,17 @@
   .status-pill.ended { background: #dc2626; color: #ffffff; }
 
   /* Sub-header control bar: Formation | Round Clock Icons | Sport */
-  .sub-control-bar { background: #18181b; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-bottom: 1px solid #27272a; min-height: 54px; }
-  .formation-pill-btn { background: #27272a; border: 1.5px solid #3f3f46; color: #facc15; border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap; }
-  .formation-pill-btn:active { background: #3f3f46; border-color: #facc15; }
-  .clock-controls-center { display: flex; align-items: center; justify-content: center; gap: 10px; }
-  .round-icon-btn { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #52525b; background: #27272a; color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s; }
+  .sub-control-bar { background: #18181b; padding: 8px 12px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; border-bottom: 1px solid #27272a; min-height: 68px; }
+  .formation-pill-btn { justify-self: start; }
+  .clock-controls-center { justify-self: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  .round-icon-btn { width: 52px; height: 52px; border-radius: 50%; border: 2px solid #52525b; background: #27272a; color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s; flex-shrink: 0; }
   .round-icon-btn:active { transform: scale(0.93); }
+  .round-icon-btn svg { width: 20px; height: 20px; }
   .round-icon-btn.start { background: #16a34a; border-color: #4ade80; color: #ffffff; }
   .round-icon-btn.pause { background: #d97706; border-color: #fbbf24; color: #ffffff; }
   .round-icon-btn.end { background: #dc2626; border-color: #f87171; color: #ffffff; }
- .round-icon-btn.reset { background: #1d4ed8; border-color: #60a5fa; color: #ffffff; }
-  .sport-badge-label { font-size: 13px; font-weight: 900; color: #ffffff; text-align: right; white-space: nowrap; }
+  .round-icon-btn.reset { background: #1d4ed8; border-color: #60a5fa; color: #ffffff; }
+  .sport-badge-label { justify-self: end; font-size: 13px; font-weight: 900; color: #ffffff; text-align: right; white-space: nowrap; }
 
   /* Line-up blocks bar + inline +/- buttons */
   .blocks-bar { background: #18181b; padding: 8px 10px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #27272a; overflow-x: auto; }
@@ -214,24 +214,7 @@
     </div>
   </div>
 
-  <!-- Info Modal (Developer & Speed Test) -->
-  <div class="modal-backdrop" id="infoModal" onclick="closeModals(event)">
-    <div class="modal-box" onclick="event.stopPropagation()">
-      <div class="modal-title">About Da <span style="color:#4ade80;">Pitch</span></div>
-      <div style="text-align:center; padding: 6px 0 14px;">
-        <p style="font-size:16px; font-weight:800; color:#ffffff; margin-bottom:8px;">Developed by Daniel van Soest</p>
-        <p style="font-size:16px; font-weight:800; color:#ffffff; margin-bottom:8px;">E-mail for feedback or feature requests:</p>
-        <a href="mailto:danielvs69@outlook.com" style="font-size:16px; font-weight:800; color:#facc15; text-decoration:underline; display:block; margin-bottom:12px;">danielvs69@outlook.com</a><br>
-        <p style="font-size:14px; font-weight:800; color:#a1a1aa; margin-bottom:14px;" id="infoVersionText">Version 2.9</p>
-      </div>
-      <div style="border-top:1px solid #2c2c2e; padding-top:12px; margin-bottom:12px;">
-        <div style="font-size:13px; font-weight:900; color:#facc15; margin-bottom:6px; text-align:center; text-transform:uppercase; letter-spacing:0.5px;">Simulation Speed</div>
-        <button class="modal-btn" id="speedToggleBtn" style="background:#27272a; border:2px solid #3f3f46;" onclick="toggleSimSpeed()">⚡ 30x Speed: OFF</button>
-      </div>
-      <button class="modal-btn" onclick="closeModals()">Close</button>
-    </div>
-  </div>
-
+ 
   <!-- Team & Logo Settings Modal -->
   <div class="modal-backdrop" id="teamModal" onclick="closeModals(event)">
     <div class="modal-box" onclick="event.stopPropagation()">
@@ -300,6 +283,21 @@
     </div>
   </div>
 
+<div class="modal-backdrop" id="supportModal" onclick="closeModals(event)">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-title">Support</div>
+      <div style="text-align:center;padding:6px 0 16px;">
+        <p style="font-size:15px;font-weight:800;color:#ffffff;line-height:1.45;margin-bottom:12px;">
+          Do you have a question, feedback, or just want to get in touch?
+        </p>
+        <a href="mailto:danielvs69@outlook.com" style="font-size:15px;font-weight:800;color:#facc15;text-decoration:underline;display:inline-block;">
+          danielvs69@outlook.com
+        </a>
+      </div>
+      <button type="button" class="modal-btn" onclick="closeSupportModal()">Close</button>
+    </div>
+  </div>
+ 
 <script src="sports-config.js"></script>
 <script>
 let POSITIONS = [];
@@ -433,11 +431,13 @@ function renderHeader() {
       <div class="spirit-badge">${getLogoHTML()}</div>
       <div class="team-label">${teamLabel}</div>
     </div>`;
-  const oppCol = `
-    <div class="team-col" onclick="openInfoModal()">
-      <div class="opp-badge">i</div>
-      <div class="team-label">Info</div>
+
+const oppCol = `
+    <div class="team-col" style="cursor:default;">
+      <div class="opp-badge" style="cursor:default;"></div>
     </div>`;
+ 
+  
 
   const leftCol = state.isHome ? spiritCol : oppCol;
   const rightCol = state.isHome ? oppCol : spiritCol;
@@ -476,6 +476,10 @@ function renderSubControlBar() {
   if (state.status === "Live") {
     clockButtonsHtml = `
       <button class="round-icon-btn pause" onclick="pauseTimer()" aria-label="Pause">${pauseSvg}</button>
+    `;
+  } else if (state.status === "Paused") {
+    clockButtonsHtml = `
+      <button class="round-icon-btn start" onclick="startTimer()" aria-label="Start">${playSvg}</button>
       <button class="round-icon-btn end" onclick="endMatch()" aria-label="End">${endSvg}</button>
       <button class="round-icon-btn reset" onclick="resetMatch()" aria-label="Reset">${resetSvg}</button>
     `;
@@ -727,7 +731,46 @@ function renderSetupTab() {
         <div class="del-chip-wrap">${chipsHtml}</div>
       </div>
     </div>
-  `;
+  
+ <div class="setup-card">
+      <div class="setup-step-label">Simulation Speed</div>
+      
+      <button type="button" class="choice-chip ${state.simSpeed === 30 ? 'active' : ''}" style="width:100%;" onclick="toggleSimSpeed()">
+  ⚡ 30x Speed: ${state.simSpeed === 30 ? 'ON' : 'OFF'}
+</button>
+    </div>
+
+<div class="setup-card">
+      <div class="setup-step-label">Help</div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        <button type="button" class="choice-chip" style="width:100%;" onclick="openSupportModal()">💬 Support</button>
+        <a href="https://danielvs69.github.io/dvs/" target="_blank" rel="noopener" class="choice-chip" style="width:100%;text-decoration:none;display:flex;align-items:center;justify-content:center;">🌐 Da Pitch Website</a>
+        <a href="https://danielvs69.github.io/dvs/privacy.html" target="_blank" rel="noopener" class="choice-chip" style="width:100%;text-decoration:none;display:flex;align-items:center;justify-content:center;">🔒 Privacy Statement</a>
+        <a href="https://play.google.com/store/apps/details?id=app.dapitch.twa" target="_blank" rel="noopener" class="choice-chip gold active" style="width:100%;text-decoration:none;display:flex;align-items:center;justify-content:center;">⭐ Leave a Review</a>
+      </div>
+    </div>
+
+    <div class="setup-card">
+      <div class="setup-step-label">Info</div>
+      <div style="text-align:center;">
+        <div style="font-size:16px;font-weight:900;color:#ffffff;margin-bottom:10px;">About Da <span style="color:#4ade80;">Pitch</span></div>
+        <img src="DanielDaPitch.png" alt="Daniel van Soest" style="width:108px;height:108px;border-radius:50%;object-fit:cover;border:2px solid #4ade80;margin:0 auto 10px;display:block;">
+        <div style="font-size:14px;font-weight:800;color:#ffffff;margin-bottom:4px;">Developed by Daniel van Soest</div>
+        <div style="font-size:13px;font-weight:800;color:#a1a1aa;margin-bottom:12px;" id="setupVersionText">Version 2026.21.26</div>
+      </div>
+
+      <div style="background:#18181b;border:1px solid #27272a;border-radius:10px;padding:10px 12px;">
+        <div style="font-size:12px;font-weight:900;color:#facc15;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:6px;">What's New</div>
+        <ul style="padding-left:16px;font-size:13px;font-weight:700;color:#e4e4e7;line-height:1.5;margin:0;">
+          <li>Starts directly on Setup for quick match prep</li>
+          <li>Larger centered clock controls (Start / Pause / Stop / Reset)</li>
+          <li>Orange goalkeeper badges &amp; Help &amp; Info in Setup</li>
+        </ul>
+      </div>
+    </div>
+
+
+    `;
 }
 
 function setupSelectSport(sportKey) {
@@ -931,21 +974,10 @@ function resetMatch() {
   renderAll();
 }
 
-function toggleSimSpeed() { state.simSpeed = (state.simSpeed === 30) ? 1 : 30; saveState(); updateSpeedButtonUI(); }
-function updateSpeedButtonUI() {
-  const btn = document.getElementById("speedToggleBtn");
-  if (!btn) return;
-  if (state.simSpeed === 30) {
-    btn.textContent = "⚡ 30x Speed: ON";
-    btn.style.background = "#16a34a";
-    btn.style.borderColor = "#4ade80";
-    btn.style.color = "#ffffff";
-  } else {
-    btn.textContent = "⚡ 30x Speed: OFF";
-    btn.style.background = "#27272a";
-    btn.style.borderColor = "#3f3f46";
-    btn.style.color = "#ffffff";
-  }
+function toggleSimSpeed() {
+  state.simSpeed = state.simSpeed === 30 ? 1 : 30;
+  saveState();
+  renderSetupTab();
 }
 
 function openInfoModal() { updateSpeedButtonUI(); document.getElementById("infoModal").classList.add("open"); }
@@ -1111,6 +1143,17 @@ function handleLogoUpload(event) {
   reader.readAsDataURL(file);
 }
 
+function openSupportModal() {
+  const modal = document.getElementById("supportModal");
+  if (modal) modal.classList.add("open");
+}
+
+function closeSupportModal() {
+  const modal = document.getElementById("supportModal");
+  if (modal) modal.classList.remove("open");
+}
+
+ 
 function buildTimelineData() {
   let homeS = 0, awayS = 0;
   return state.goals.map(g => {
@@ -1253,7 +1296,7 @@ async function checkSilentUpdate() {
     if (res.ok) {
       const data = await res.json();
       if (data && data.version) {
-        const versionEl = document.getElementById('infoVersionText');
+        const versionEl = document.getElementById('setupVersionText');
         if (versionEl) versionEl.textContent = 'Version ' + data.version;
         const localVersion = localStorage.getItem('dapitch_current_version');
         if (!localVersion) localStorage.setItem('dapitch_current_version', data.version);
