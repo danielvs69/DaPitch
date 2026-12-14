@@ -114,14 +114,13 @@
     transform: scale(0.94);
     border-color: #facc15;
   }
-  .time-center {
+ .time-center {
     flex: 1;
     padding: 0 6px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
     min-width: 0;
   }
   .time-display {
@@ -164,9 +163,21 @@
     border-bottom: 1px solid #27272a;
     min-height: 64px;
   }
- .formation-pill-btn { background: #27272a; border: 2px solid #52525b; color: #ffffff; border-radius: 999px; padding: 8px 12px; font-size: 13px; font-weight: 900; cursor: pointer; white-space: nowrap; }
-  .formation-pill-btn:active { transform: scale(0.95); border-color: #4ade80; color: #4ade80; }
- .formation-pill-btn { justify-self: start; }
+.formation-pill-btn {
+    background: #052e16;
+    border: 2px solid #16a34a;
+    color: #4ade80;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    white-space: nowrap;
+    justify-self: start;
+  }
+  .formation-pill-btn:active {
+    transform: scale(0.95);
+  }
   .clock-controls-center { justify-self: center; display: flex; align-items: center; justify-content: center; gap: 10px; }
   .round-icon-btn { width: 52px; height: 52px; border-radius: 50%; border: 2px solid #52525b; background: #27272a; color: #ffffff; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: transform 0.1s; flex-shrink: 0; }
   .round-icon-btn:active { transform: scale(0.93); }
@@ -175,8 +186,14 @@
   .round-icon-btn.pause { background: #d97706; border-color: #fbbf24; color: #ffffff; }
   .round-icon-btn.end { background: #dc2626; border-color: #f87171; color: #ffffff; }
   .round-icon-btn.reset { background: #1d4ed8; border-color: #60a5fa; color: #ffffff; }
-  .sport-badge-label { justify-self: end; font-size: 13px; font-weight: 900; color: #ffffff; text-align: right; white-space: nowrap; }
-
+ .sport-badge-label {
+    justify-self: end;
+    font-size: 14px;
+    font-weight: 900;
+    color: #a1a1aa;
+    text-align: right;
+    white-space: nowrap;
+  }
   /* Line-up blocks bar + inline +/- buttons */
   .blocks-bar { background: #18181b; padding: 8px 10px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #27272a; overflow-x: auto; }
   .blocks-scroll { display: flex; align-items: center; gap: 8px; flex: 1; overflow-x: auto; }
@@ -405,6 +422,207 @@
     flex-direction: column;
     gap: 8px;
   }
+ .stats-action-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
+  }
+  .stats-meta-time {
+    font-size: 12px;
+    font-weight: 800;
+    color: #a1a1aa;
+    text-align: center;
+    margin-top: 6px;
+  }
+  .goal-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: #18181b;
+    border: 1px solid #27272a;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .goal-row.for {
+    border-left: 3px solid #4ade80;
+  }
+  .goal-row.against {
+    border-left: 3px solid #f87171;
+  }
+  .stat-bar-track {
+    width: 100%;
+    height: 7px;
+    background: #27272a;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 5px;
+  }
+  .stat-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+.goals-split-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+  }
+  .goals-divider {
+    width: 1px;
+    height: 54px;
+    background: #2c2c2e;
+  }
+  .goals-stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .goals-stat-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .goals-stat-num {
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .goals-stat-num.for {
+    color: #4ade80;
+  }
+  .goals-stat-num.against {
+    color: #f87171;
+  }
+  .goals-stat-sub {
+    font-size: 11px;
+    font-weight: 800;
+    color: #a1a1aa;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .goals-balance-wrap {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid #27272a;
+  }
+  .goals-balance-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    font-weight: 800;
+    color: #a1a1aa;
+    margin-bottom: 5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .goals-dual-bar {
+    height: 8px;
+    width: 100%;
+    border-radius: 999px;
+    background: #27272a;
+    overflow: hidden;
+    display: flex;
+  }
+  .goals-bar-for {
+    height: 100%;
+    background: #16a34a;
+    transition: width 0.3s ease;
+  }
+  .goals-bar-against {
+    height: 100%;
+    background: #dc2626;
+    transition: width 0.3s ease;
+  }
+.match-score-split {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+  .match-team-box {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+  .match-team-name {
+    font-size: 13px;
+    font-weight: 900;
+    color: #ffffff;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .match-big-num {
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .match-tl-badge {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+  .match-tl-badge.for {
+    background: #16a34a;
+    color: #ffffff;
+    border: 1.5px solid #4ade80;
+  }
+  .match-tl-badge.against {
+    background: #dc2626;
+    color: #ffffff;
+    border: 1.5px solid #f87171;
+  }
+  .match-player-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .match-player-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .match-player-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+.goals-balance-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .goal-row.draw {
+    border-left: 3px solid #facc15;
+  }
+
  
 </style>
 </head>
@@ -432,9 +650,9 @@
     <div class="bench-bar" id="benchBar"></div>
   </div>
 
-  <!-- Tab 2: Setup -->
-  <div class="tab-view" id="tab-setup"></div>
-
+ <!-- Tab 2: Setup -->
+  <div class="tab-view active" id="tab-setup"></div>
+ 
 <!-- Tab 3: Stats -->
 <div id="tab-speeltijd" class="tab-view">
   <div class="setup-card" style="padding:10px;">
@@ -727,205 +945,231 @@ function renderThisMatchView() {
   const container = document.getElementById("statsMatchView");
   if (!container) return;
 
-  const teamLabel = [state.clubName, state.teamName].filter(Boolean).join(" ").trim() || "My Team";
-  const oppLabel = [state.oppClub, state.oppTeam].filter(Boolean).join(" ").trim() || "Opponent";
+  const teamLabel = getDisplayTeamLabel(state.clubName, state.teamName, "My Team");
+  const oppLabel = getDisplayTeamLabel(state.oppClub, state.oppTeam, "Opponent");
   const leftName = state.isHome ? teamLabel : oppLabel;
   const rightName = state.isHome ? oppLabel : teamLabel;
   const leftScore = state.isHome ? state.spiritScore : state.oppScore;
   const rightScore = state.isHome ? state.oppScore : state.spiritScore;
 
-  // 1. Score Progression (zelfde stijl als openSummaryModal)
-  const timeline = buildTimelineData();
-  const timelineHtml = timeline.length === 0
-    ? '<div style="text-align:center;color:#71717a;font-size:14px;font-weight:800;padding:10px 0;">No goals recorded yet</div>'
-    : timeline.map(item => {
+  const leftIsOwn = state.isHome;
+  const rightIsOwn = !state.isHome;
+  const leftColor = leftIsOwn
+    ? (leftScore >= rightScore ? "#4ade80" : "#ffffff")
+    : (leftScore > rightScore ? "#f87171" : "#ffffff");
+  const rightColor = rightIsOwn
+    ? (rightScore >= leftScore ? "#4ade80" : "#ffffff")
+    : (rightScore > leftScore ? "#f87171" : "#ffffff");
+
+  const timeline = typeof buildTimelineData === "function" ? buildTimelineData() : [];
+  const goalsHtml = timeline.length
+    ? timeline.map(item => {
         const assistTxt = (item.isSpirit && item.assist && item.assist !== "None" && item.assist !== "Geen")
-          ? `<span class="tl-assist">(${item.assist})</span>`
+          ? ` (${item.assist})`
           : "";
-        const pillClass = item.isSpirit ? "team" : "opp";
-        return item.isHomeGoal
-          ? `<div class="tl-row left"><span class="tl-min">${item.min}'</span><span>⚽</span><span style="font-weight:900;">${item.scorer} ${assistTxt}</span><span class="tl-pill ${pillClass}">${item.scoreStr}</span></div>`
-          : `<div class="tl-row right"><span style="font-weight:900;">${item.scorer} ${assistTxt}</span><span class="tl-pill ${pillClass}">${item.scoreStr}</span><span>⚽</span><span class="tl-min">${item.min}'</span></div>`;
-      }).join("");
+        const [homePart = "0", awayPart = "0"] = String(item.scoreStr || "0-0").split("-");
 
-  // 2. Speeltijd per aanwezige speler (gesorteerd op meeste minuten bovenaan, met jouw kleurcodes)
-  const present = (state.players || []).filter(p => !state.absent.includes(p));
-  const sorted = [...present].sort((a, b) => (state.minutes[b] || 0) - (state.minutes[a] || 0));
-  const matchMin = Math.max(1, Math.floor(state.elapsedSec / 60));
+        let leftValColor = "#ffffff";
+        let rightValColor = "#ffffff";
+        if (item.isHomeGoal) {
+          leftValColor = item.isSpirit ? "#4ade80" : "#f87171";
+        } else {
+          rightValColor = item.isSpirit ? "#4ade80" : "#f87171";
+        }
 
-  const playingTimeHtml = sorted.length === 0
-    ? '<div style="color:#71717a;font-size:14px;font-weight:800;">No available players</div>'
-    : sorted.map(name => {
-        const mins = state.minutes[name] || 0;
-        const pct = (mins / matchMin) * 100;
-        let colorClass = "min-red";
-        if (pct >= 75) colorClass = "min-blue";
-        else if (pct >= 50) colorClass = "min-green";
-        else if (pct >= 25) colorClass = "min-yellow";
-        const barWidth = Math.min(100, Math.max(4, pct));
+        const badgeClass = item.isSpirit ? "for" : "against";
+        const badgeSymbol = item.isSpirit ? "+" : "−";
+        const rowSideClass = item.isSpirit ? "for" : "against";
 
         return `
-          <div class="speeltijd-card" style="background:#18181b;">
-            <div class="st-top-row">
-              <div class="st-name">${name}</div>
-              <div class="st-min ${colorClass}">${mins}'</div>
+          <div class="goal-row ${rowSideClass}">
+            <div style="display:flex;align-items:center;gap:8px;min-width:0;overflow:hidden;">
+              <span class="match-tl-badge ${badgeClass}">${badgeSymbol}</span>
+              <span style="color:#a1a1aa;flex-shrink:0;">${item.min}'</span>
+              <span style="color:#ffffff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${item.scorer}${assistTxt}</span>
             </div>
-            <div class="st-bar-bg">
-              <div class="st-bar-fill" style="width:${barWidth}%;"></div>
+            <div style="flex-shrink:0;font-weight:900;font-variant-numeric:tabular-nums;">
+              <span style="color:${leftValColor};">${homePart}</span>
+              <span style="color:#ffffff;"> - </span>
+              <span style="color:${rightValColor};">${awayPart}</span>
             </div>
           </div>`;
-      }).join("");
+      }).join("")
+    : `<div style="color:#71717a;font-weight:800;font-size:13px;">No goals logged yet</div>`;
 
-  const shareSvg = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>';
+  const presentPlayers = (state.players || [])
+    .filter(p => !state.absent.includes(p))
+    .sort((a, b) => (state.minutes[b] || 0) - (state.minutes[a] || 0));
+
+  const matchMin = Math.max(1, Math.floor((Number(state.elapsedSec) || 0) / 60));
+  const maxPlayerMin = Math.max(1, ...presentPlayers.map(p => Number(state.minutes[p]) || 0));
+
+  const playTimeHtml = presentPlayers.map(name => {
+    const mins = Number(state.minutes[name]) || 0;
+    const barPct = Math.min(100, Math.round((mins / maxPlayerMin) * 100));
+    const sharePct = Math.min(100, Math.round((mins / matchMin) * 100));
+    const color = sharePct >= 75 ? "#4ade80" : sharePct >= 40 ? "#facc15" : "#60a5fa";
+    return `
+      <div style="margin-bottom:10px;">
+        <div class="match-player-row">
+          <div class="match-player-left">
+            <span class="match-player-dot" style="background:${color};"></span>
+            <span style="color:#ffffff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${name}</span>
+          </div>
+          <span style="color:${color};flex-shrink:0;font-variant-numeric:tabular-nums;">${mins}' (${sharePct}%)</span>
+        </div>
+        <div class="stat-bar-track">
+          <div class="stat-bar-fill" style="width:${barPct}%;background:${color};"></div>
+        </div>
+      </div>`;
+  }).join("");
+
+  const shareSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`;
 
   container.innerHTML = `
     <div class="setup-card">
-      <div class="setup-step-label">1. Match Overview</div>
-      <div class="summary-header-score" style="margin-bottom:12px;">
-        <div class="summary-teams">${leftName} - ${rightName}</div>
-        <div class="summary-big-score">${leftScore} - ${rightScore}</div>
+      <div class="setup-step-label">Match Overview</div>
+      <div class="match-score-split">
+        <div class="match-team-box">
+          <div class="match-team-name">${leftName}</div>
+          <div class="match-big-num" style="color:${leftColor};">${leftScore}</div>
+        </div>
+        <div class="goals-divider"></div>
+        <div class="match-team-box">
+          <div class="match-team-name">${rightName}</div>
+          <div class="match-big-num" style="color:${rightColor};">${rightScore}</div>
+        </div>
       </div>
-      <div class="setup-step-label" style="margin-top:4px;">Score Progression</div>
-      <div class="timeline-card" style="margin-bottom:0;">${timelineHtml}</div>
-    </div>
-
-    <div class="setup-card">
-      <div class="setup-step-label">2. Playing Time (${present.length} players)</div>
-      ${playingTimeHtml}
-    </div>
-
-    <div class="setup-card">
-      <div class="setup-step-label">3. Actions</div>
-      <div class="chip-grid">
-        <button type="button" class="choice-chip active" style="display:flex;align-items:center;justify-content:center;gap:6px;" onclick="shareFullMatchStats()">
+      <div class="stats-meta-time">Clock: ${formatTimeMMSS(state.elapsedSec || 0)} · ${state.status}</div>
+      <div class="stats-action-row">
+        <button type="button" class="choice-chip" style="display:flex;align-items:center;justify-content:center;gap:6px;" onclick="shareFullMatchStats()">
           ${shareSvg}<span>Share Overview</span>
         </button>
-        <button type="button" id="saveMatchBtn" class="choice-chip gold active" onclick="handleSaveMatchClick()">
+        <button type="button" id="saveMatchBtn" class="choice-chip" onclick="handleSaveMatchClick()">
           Save Match
         </button>
       </div>
     </div>
+
+    <div class="setup-card">
+      <div class="setup-step-label">Score Progression</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        ${goalsHtml}
+      </div>
+    </div>
+
+    <div class="setup-card">
+      <div class="setup-step-label">Playing Time</div>
+      ${playTimeHtml || '<div style="color:#71717a;font-weight:800;font-size:13px;">No players</div>'}
+    </div>
   `;
 }
-
+ 
+ 
 function renderSeasonView() {
   const container = document.getElementById("statsSeasonView");
   if (!container) return;
 
   const matches = loadMatchHistory();
-  if (matches.length === 0) {
-    container.innerHTML = `
-      <div class="setup-card" style="text-align:center;padding:24px 14px;">
-        <div style="font-size:16px;font-weight:900;color:#ffffff;margin-bottom:6px;">No Season Data Yet</div>
-        <div style="font-size:13px;font-weight:700;color:#a1a1aa;">Save a match under <b>This Match</b> to build your season statistics.</div>
-      </div>
-    `;
-    return;
+  const totalMatches = matches.length;
+  const won = matches.filter(m => (Number(m.ownScore) || 0) > (Number(m.oppScore) || 0)).length;
+  const draw = matches.filter(m => (Number(m.ownScore) || 0) === (Number(m.oppScore) || 0)).length;
+  const lost = matches.filter(m => (Number(m.ownScore) || 0) < (Number(m.oppScore) || 0)).length;
+
+  const winPct = totalMatches ? Math.round((won / totalMatches) * 100) : 0;
+
+  let donutGradient = "#27272a 0% 100%";
+  if (totalMatches > 0) {
+    const winDeg = (won / totalMatches) * 360;
+    const drawDeg = winDeg + (draw / totalMatches) * 360;
+    donutGradient = `conic-gradient(#16a34a 0deg ${winDeg}deg, #facc15 ${winDeg}deg ${drawDeg}deg, #dc2626 ${drawDeg}deg 360deg)`;
   }
 
-  let wins = 0, draws = 0, losses = 0;
-  let totalGoalsFor = 0, totalGoalsAgainst = 0;
-  const scorerMap = {};
-  const assistMap = {};
-  const minutesMap = {};
+  const goalsFor = matches.reduce((sum, m) => sum + (Number(m.ownScore) || 0), 0);
+  const goalsAgainst = matches.reduce((sum, m) => sum + (Number(m.oppScore) || 0), 0);
+  const totalGoals = goalsFor + goalsAgainst;
+  const forSharePct = totalGoals > 0 ? Math.round((goalsFor / totalGoals) * 100) : 50;
+  const againstSharePct = totalGoals > 0 ? 100 - forSharePct : 50;
+
+  const goalDiff = goalsFor - goalsAgainst;
+  const goalDiffColor = goalDiff > 0 ? "#4ade80" : goalDiff < 0 ? "#f87171" : "#ffffff";
+  const goalDiffLabel = goalDiff > 0 ? `+${goalDiff} diff` : `${goalDiff} diff`;
+
+  const avgFor = totalMatches ? (goalsFor / totalMatches).toFixed(1) : "0.0";
+  const avgAgainst = totalMatches ? (goalsAgainst / totalMatches).toFixed(1) : "0.0";
+  const avgDiffNum = totalMatches ? ((goalsFor - goalsAgainst) / totalMatches) : 0;
+  const avgDiffColor = avgDiffNum > 0 ? "#4ade80" : avgDiffNum < 0 ? "#f87171" : "#ffffff";
+  const avgDiffLabel = avgDiffNum > 0
+    ? `+${avgDiffNum.toFixed(1)} per match`
+    : `${avgDiffNum.toFixed(1)} per match`;
+
+  const scorerCounts = {};
+  const assistCounts = {};
+  const seasonMins = {};
 
   matches.forEach(m => {
-    const own = Number(m.ownScore) || 0;
-    const opp = Number(m.oppScore) || 0;
-    totalGoalsFor += own;
-    totalGoalsAgainst += opp;
-
-    if (own > opp) wins++;
-    else if (own === opp) draws++;
-    else losses++;
-
     (m.goals || []).forEach(g => {
-     if (g.scorer && g.scorer !== m.ownTeam && g.scorer !== "My Team") {
-        const pts = (m.sport || "").toLowerCase() === "basketball" ? (Number(g.points) || 1) : 1;
-        scorerMap[g.scorer] = (scorerMap[g.scorer] || 0) + pts;
-      }
-     
-      
+      const pts = Number(g.points) || 1;
+      if (g.scorer) scorerCounts[g.scorer] = (scorerCounts[g.scorer] || 0) + pts;
       if (g.assist && g.assist !== "None" && g.assist !== "Geen") {
-        assistMap[g.assist] = (assistMap[g.assist] || 0) + 1;
+        assistCounts[g.assist] = (assistCounts[g.assist] || 0) + 1;
       }
     });
-
     (m.players || []).forEach(p => {
-      if (!p.name) return;
-      minutesMap[p.name] = (minutesMap[p.name] || 0) + (Number(p.minutes) || 0);
+      if (p && p.name) {
+        seasonMins[p.name] = (seasonMins[p.name] || 0) + (Number(p.minutes) || 0);
+      }
     });
   });
 
-  const totalMatches = matches.length;
-  const winPct = Math.round((wins / totalMatches) * 100);
-  const winDeg = (wins / totalMatches) * 360;
-  const drawDeg = winDeg + (draws / totalMatches) * 360;
-
-  const pieGradient = `conic-gradient(#16a34a 0deg ${winDeg}deg, #facc15 ${winDeg}deg ${drawDeg}deg, #dc2626 ${drawDeg}deg 360deg)`;
-
-  const topScorers = Object.entries(scorerMap)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5);
-
-  const topAssists = Object.entries(assistMap)
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 5);
-
-  const avgFor = (totalGoalsFor / totalMatches).toFixed(1);
-  const avgAgainst = (totalGoalsAgainst / totalMatches).toFixed(1);
-
-const totalFor = totalGoalsFor;
-const totalAgainst = totalGoalsAgainst;
- 
-  const sortedMinutes = Object.entries(minutesMap).sort((a, b) => b[1] - a[1]);
-  const maxTotalMins = sortedMinutes.length > 0 ? Math.max(1, sortedMinutes[0][1]) : 1;
-
-  const renderTopList = (entries, emptyText) => {
-    if (entries.length === 0) {
-      return `<div style="color:#71717a;font-size:13px;font-weight:800;">${emptyText}</div>`;
-    }
-    return entries.map(([name, val], i) => `
-      <div class="stat-rank-row">
-        <div class="stat-rank-left">
-          <div class="stat-rank-num">${i + 1}</div>
-          <div>${name}</div>
+  const renderTop5 = (countsObj, emptyText, barColor) => {
+    const entries = Object.entries(countsObj).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    if (!entries.length) return `<div style="color:#71717a;font-weight:800;font-size:13px;">${emptyText}</div>`;
+    const topVal = Math.max(1, entries[0][1]);
+    return entries.map(([name, val], idx) => `
+      <div style="margin-bottom:8px;">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">
+          <span style="color:#ffffff;">${idx + 1}. ${name}</span>
+          <span style="color:${barColor};">${val}</span>
         </div>
-        <div class="stat-rank-val">${val}</div>
-      </div>
-    `).join("");
+        <div class="stat-bar-track">
+          <div class="stat-bar-fill" style="width:${Math.round((val / topVal) * 100)}%;background:${barColor};"></div>
+        </div>
+      </div>`).join("");
   };
 
-  const totalMinutesHtml = sortedMinutes.length === 0
-    ? '<div style="color:#71717a;font-size:13px;font-weight:800;">No playing time recorded</div>'
-    : sortedMinutes.map(([name, mins]) => {
-        const barWidth = Math.min(100, Math.max(4, (mins / maxTotalMins) * 100));
-        return `
-          <div class="speeltijd-card" style="background:#18181b;">
-            <div class="st-top-row">
-              <div class="st-name">${name}</div>
-              <div class="st-min min-green">${mins}'</div>
-            </div>
-            <div class="st-bar-bg">
-              <div class="st-bar-fill" style="width:${barWidth}%;"></div>
-            </div>
-          </div>`;
-      }).join("");
+  const seasonTimeEntries = Object.entries(seasonMins).sort((a, b) => b[1] - a[1]);
+  const maxSeasonMin = Math.max(1, ...seasonTimeEntries.map(([, m]) => m));
+  const seasonTimeHtml = seasonTimeEntries.length
+    ? seasonTimeEntries.map(([name, mins]) => `
+        <div style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;">
+            <span style="color:#ffffff;">${name}</span>
+            <span style="color:#60a5fa;">${mins}'</span>
+          </div>
+          <div class="stat-bar-track">
+            <div class="stat-bar-fill" style="width:${Math.round((mins / maxSeasonMin) * 100)}%;background:#60a5fa;"></div>
+          </div>
+        </div>`).join("")
+    : `<div style="color:#71717a;font-weight:800;font-size:13px;">No saved match minutes yet</div>`;
 
-  const historyRowsHtml = matches.map(m => {
-    const dateStr = new Date(m.date).toLocaleDateString();
-    const own = [m.ownClub, m.ownTeam].filter(Boolean).join(" ").trim() || "My Team";
-    const opp = [m.oppClub, m.oppTeam].filter(Boolean).join(" ").trim() || "Opponent";
-    return `
-      <div class="list-row">
-        <div>
-          <div class="row-name" style="font-size:15px;">${own} ${m.ownScore} - ${m.oppScore} ${opp}</div>
-          <div style="font-size:12px;color:#a1a1aa;font-weight:700;">${dateStr} · ${formatTimeMMSS(m.elapsedSec || 0)}</div>
-        </div>
-        <button type="button" class="circle-action btn-red" style="width:30px;height:30px;font-size:14px;" onclick="handleDeleteMatch('${m.id}')">✕</button>
-      </div>
-    `;
-  }).join("");
+  const savedListHtml = matches.length
+    ? matches.map(m => {
+        const ownS = Number(m.ownScore) || 0;
+        const oppS = Number(m.oppScore) || 0;
+        const oppName = [m.oppClub, m.oppTeam].filter(Boolean).join(" ").trim() || "Opponent";
+        const dateStr = m.date ? new Date(m.date).toLocaleDateString() : "";
+        const resClass = ownS > oppS ? "for" : (ownS < oppS ? "against" : "draw");
+        return `
+          <div class="goal-row ${resClass}">
+            <div style="min-width:0;">
+              <div style="color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">vs ${oppName} · ${ownS} - ${oppS}</div>
+              <div style="font-size:11px;color:#a1a1aa;">${dateStr}</div>
+            </div>
+            <button type="button" class="del-chip" style="padding:4px 8px;font-size:11px;" onclick="handleDeleteMatch('${m.id}')">✕</button>
+          </div>`;
+      }).join("")
+    : `<div style="color:#71717a;font-weight:800;font-size:13px;">No saved matches yet</div>`;
 
   container.innerHTML = `
     <div class="setup-card">
@@ -933,105 +1177,124 @@ const totalAgainst = totalGoalsAgainst;
       <div class="wdl-grid">
         <div class="wdl-list">
           <div class="wdl-row">
-            <div class="wdl-dot win">${wins}</div>
+            <div class="wdl-dot win">${won}</div>
             <div class="wdl-label">Won</div>
           </div>
           <div class="wdl-row">
-            <div class="wdl-dot draw">${draws}</div>
+            <div class="wdl-dot draw">${draw}</div>
             <div class="wdl-label">Draw</div>
           </div>
           <div class="wdl-row">
-            <div class="wdl-dot loss">${losses}</div>
+            <div class="wdl-dot loss">${lost}</div>
             <div class="wdl-label">Lost</div>
           </div>
         </div>
-        <div class="wdl-pie" style="background:${pieGradient};">
+        <div class="wdl-pie" style="background:${donutGradient};">
           <div class="wdl-pie-inner">
             <div class="wdl-pie-pct">${winPct}%</div>
-            <div class="wdl-pie-sub">Won</div>
+            <div class="wdl-pie-sub" style="color:#ffffff;">Won</div>
           </div>
         </div>
       </div>
     </div>
-
-<div class="setup-card">
-      <div class="setup-step-label">2. Total Goals per Season</div>
-      <div class="avg-goals-bar">
-        <div class="avg-goal-item">
-          <div class="avg-goal-badge plus">+</div>
-          <div>
-            <div class="avg-goal-val">${totalFor}</div>
-            <div class="avg-goal-lbl">Scored</div>
-          </div>
-        </div>
-        <div style="width:1px;height:36px;background:#2c2c2e;"></div>
-        <div class="avg-goal-item">
-          <div class="avg-goal-badge minus">−</div>
-          <div>
-            <div class="avg-goal-val">${totalAgainst}</div>
-            <div class="avg-goal-lbl">Conceded</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
 
     <div class="setup-card">
-      <div class="setup-step-label">3. Avg Goals per Match</div>
-      <div class="avg-goals-bar">
-        <div class="avg-goal-item">
-          <div class="avg-goal-badge plus">+</div>
-          <div>
-            <div class="avg-goal-val">${avgFor}</div>
-            <div class="avg-goal-lbl">Scored</div>
+      <div class="setup-step-label">2. Total Goals Per Season</div>
+      <div class="goals-split-grid">
+        <div class="goals-stat-box">
+          <div class="goals-stat-top">
+            <div class="avg-goal-badge plus">+</div>
+            <div class="goals-stat-num for">${goalsFor}</div>
           </div>
+          <div class="goals-stat-sub">Scored</div>
         </div>
-        <div style="width:1px;height:36px;background:#2c2c2e;"></div>
-        <div class="avg-goal-item">
-          <div class="avg-goal-badge minus">−</div>
-          <div>
-            <div class="avg-goal-val">${avgAgainst}</div>
-            <div class="avg-goal-lbl">Conceded</div>
+        <div class="goals-divider"></div>
+        <div class="goals-stat-box">
+          <div class="goals-stat-top">
+            <div class="avg-goal-badge minus">−</div>
+            <div class="goals-stat-num against">${goalsAgainst}</div>
           </div>
+          <div class="goals-stat-sub">Conceded</div>
+        </div>
+      </div>
+      <div class="goals-balance-wrap">
+        <div class="goals-balance-labels">
+          <span style="color:#4ade80;">Scored ${totalGoals > 0 ? forSharePct + "%" : "—"}</span>
+          <span style="color:${goalDiffColor};">${goalDiffLabel}</span>
+          <span style="color:#f87171;">Conceded ${totalGoals > 0 ? againstSharePct + "%" : "—"}</span>
+        </div>
+        <div class="goals-dual-bar">
+          <div class="goals-bar-for" style="width:${totalGoals > 0 ? forSharePct : 0}%;"></div>
+          <div class="goals-bar-against" style="width:${totalGoals > 0 ? againstSharePct : 0}%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="setup-card">
+      <div class="setup-step-label">3. Avg Goals Per Match</div>
+      <div class="goals-split-grid">
+        <div class="goals-stat-box">
+          <div class="goals-stat-top">
+            <div class="avg-goal-badge plus">+</div>
+            <div class="goals-stat-num for">${avgFor}</div>
+          </div>
+          <div class="goals-stat-sub">Scored</div>
+        </div>
+        <div class="goals-divider"></div>
+        <div class="goals-stat-box">
+          <div class="goals-stat-top">
+            <div class="avg-goal-badge minus">−</div>
+            <div class="goals-stat-num against">${avgAgainst}</div>
+          </div>
+          <div class="goals-stat-sub">Conceded</div>
+        </div>
+      </div>
+      <div class="goals-balance-wrap">
+        <div class="goals-balance-labels">
+          <span style="color:#ffffff;">Net average</span>
+          <span style="color:${avgDiffColor};">${avgDiffLabel}</span>
+        </div>
+        <div class="goals-dual-bar">
+          <div class="goals-bar-for" style="width:${totalGoals > 0 ? forSharePct : 0}%;"></div>
+          <div class="goals-bar-against" style="width:${totalGoals > 0 ? againstSharePct : 0}%;"></div>
         </div>
       </div>
     </div>
 
     <div class="setup-card">
       <div class="setup-step-label">4. Top 5 Scorers</div>
-      ${renderTopList(topScorers, "No goals recorded yet")}
+      ${renderTop5(scorerCounts, "No goals recorded yet", "#4ade80")}
     </div>
 
     <div class="setup-card">
       <div class="setup-step-label">5. Top 5 Assists</div>
-      ${renderTopList(topAssists, "No assists recorded yet")}
+      ${renderTop5(assistCounts, "No assists recorded yet", "#facc15")}
     </div>
 
     <div class="setup-card">
       <div class="setup-step-label">6. Total Playing Time</div>
-      ${totalMinutesHtml}
+      ${seasonTimeHtml}
     </div>
 
-<div class="setup-card">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;">
-        <div class="setup-step-label" style="margin-bottom:0;">7. Saved Matches</div>
-        <button type="button" class="circle-action btn-red" style="width:auto;height:30px;border-radius:8px;padding:0 10px;font-size:12px;font-weight:900;" onclick="handleDeleteAllMatches()">Delete All</button>
+    <div class="setup-card">
+      <div class="setup-step-label">7. Saved Matches</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        ${savedListHtml}
       </div>
-      ${historyRowsHtml}
     </div>
   `;
-
 }
 
+
 async function shareFullMatchStats() {
-  const teamLabel = [state.clubName, state.teamName].filter(Boolean).join(" ").trim() || "My Team";
-  const oppLabel = [state.oppClub, state.oppTeam].filter(Boolean).join(" ").trim() || "Opponent";
+  const teamLabel = getDisplayTeamLabel(state.clubName, state.teamName, "My Team");
+  const oppLabel = getDisplayTeamLabel(state.oppClub, state.oppTeam, "Opponent");
   const leftName = state.isHome ? teamLabel : oppLabel;
   const rightName = state.isHome ? oppLabel : teamLabel;
   const leftScore = state.isHome ? state.spiritScore : state.oppScore;
   const rightScore = state.isHome ? state.oppScore : state.spiritScore;
 
-  const timeline = buildTimelineData();
+  const timeline = typeof buildTimelineData === "function" ? buildTimelineData() : [];
   const presentPlayers = (state.players || [])
     .filter(p => !state.absent.includes(p))
     .sort((a, b) => (state.minutes[b] || 0) - (state.minutes[a] || 0));
@@ -1049,7 +1312,7 @@ async function shareFullMatchStats() {
   ctx.fillStyle = "#111113";
   ctx.fillRect(0, 0, width, height);
 
-  // Scoreblok
+  // Score block
   ctx.fillStyle = "#1c1c1e";
   drawRoundedRect(ctx, 24, 24, width - 48, 150, 22);
   ctx.fill();
@@ -1076,10 +1339,37 @@ async function shareFullMatchStats() {
     y += 40;
   } else {
     timeline.forEach(item => {
-      const assistTxt = (item.isSpirit && item.assist && item.assist !== "None" && item.assist !== "Geen") ? ` (${item.assist})` : "";
-      ctx.fillStyle = item.isSpirit ? "#4ade80" : "#f87171";
+      const assistTxt = (item.isSpirit && item.assist && item.assist !== "None" && item.assist !== "Geen")
+        ? ` (${item.assist})`
+        : "";
+      const [homePart = "0", awayPart = "0"] = String(item.scoreStr || "0-0").split("-");
+
+      let leftValColor = "#ffffff";
+      let rightValColor = "#ffffff";
+      if (item.isHomeGoal) {
+        leftValColor = item.isSpirit ? "#4ade80" : "#f87171";
+      } else {
+        rightValColor = item.isSpirit ? "#4ade80" : "#f87171";
+      }
+
       ctx.font = "900 24px -apple-system, BlinkMacSystemFont, sans-serif";
-      ctx.fillText(`${item.min}'  ⚽ ${item.scorer}${assistTxt}  [${item.scoreStr}]`, 32, y);
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      const prefixText = `${item.min}'  ⚽ ${item.scorer}${assistTxt}  `;
+      ctx.fillText(prefixText, 32, y);
+
+      let cursorX = 32 + ctx.measureText(prefixText).width;
+      ctx.fillStyle = leftValColor;
+      ctx.fillText(homePart, cursorX, y);
+      cursorX += ctx.measureText(homePart).width;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(" - ", cursorX, y);
+      cursorX += ctx.measureText(" - ").width;
+
+      ctx.fillStyle = rightValColor;
+      ctx.fillText(awayPart, cursorX, y);
+
       y += 42;
     });
   }
@@ -1088,6 +1378,7 @@ async function shareFullMatchStats() {
   y += 24;
   ctx.fillStyle = "#a1a1aa";
   ctx.font = "900 20px -apple-system, BlinkMacSystemFont, sans-serif";
+  ctx.textAlign = "left";
   ctx.fillText("PLAYING TIME", 32, y);
   y += 40;
 
@@ -1110,7 +1401,6 @@ async function shareFullMatchStats() {
     `${leftName} ${leftScore} - ${rightScore} ${rightName}`
   );
 }
-
 
  //old
 
@@ -1268,11 +1558,11 @@ function renderHeader() {
   const rightClick = state.isHome ? "openOppGoalModal()" : "openSpiritGoalModal()";
 
 
-  cardEl.innerHTML = `
+cardEl.innerHTML = `
     ${leftCol}
     <div class="score-pill">
       <div class="score-circle" onclick="${leftClick}">${leftScore}</div>
-      <div class="time-center" onclick="openSummaryModal()">
+      <div class="time-center">
         <div class="time-display">${timeFormatted}</div>
         <div class="status-pill ${statusClass}">${state.status}</div>
       </div>
@@ -1280,6 +1570,8 @@ function renderHeader() {
     </div>
     ${rightCol}
   `;
+ 
+
   document.getElementById("goalModalTitle").textContent = `Goal ${teamLabel}`;
   document.getElementById("app-meta-title").textContent = `Da Pitch — ${teamLabel}`;
 }
@@ -1819,8 +2111,13 @@ setInterval(() => {
 
 function startTimer() { state.status = "Live"; state.lastTick = Date.now(); saveState(); renderAll(); }
 function pauseTimer() { state.status = "Paused"; state.lastTick = null; saveState(); renderAll(); }
-function endMatch() { state.status = "Full Time"; state.lastTick = null; saveState(); renderAll(); openSummaryModal(); }
-function toggleHomeAway() { state.isHome = !state.isHome; saveState(); renderAll(); }
+function endMatch() {
+  state.status = "Full Time";
+  state.lastTick = null;
+  saveState();
+  renderAll();
+}
+ function toggleHomeAway() { state.isHome = !state.isHome; saveState(); renderAll(); }
 
 
 function updateMatchMetaFields() {
@@ -2283,9 +2580,17 @@ async function checkSilentUpdate() {
 }
 
 window.addEventListener('load', checkSilentUpdate);
-loadState();
-renderAll();
-switchTab("setup");
+function initApp() {
+  loadState();
+  renderAll();
+  switchTab("setup");
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initApp);
+} else {
+  initApp();
+}
  
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
