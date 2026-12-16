@@ -235,6 +235,184 @@
     flex-direction: column;
     width: 100%;
   }
+
+/* GOAL-modus in tijdbalk & gedimd veld */
+@keyframes goalBadgePulse {
+  0% { transform: scale(0.92); opacity: 0.7; }
+  60% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.sub-control-bar.goal-active {
+  background: #052e16;
+  border-bottom-color: #4ade80;
+}
+
+.goal-bar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #16a34a;
+  border: 1.5px solid #4ade80;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  animation: goalBadgePulse 0.65s ease-out 1;
+}
+
+.goal-bar-cancel {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1.5px solid #71717a;
+  background: #27272a;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.goal-bar-cancel:active {
+  transform: scale(0.95);
+  border-color: #facc15;
+}
+
+.pitch-wrapper.goal-picking {
+  background-color: #3b0764 !important;
+  box-shadow: inset 0 0 0 3px #c084fc, 0 0 24px rgba(168, 85, 247, 0.55);
+}
+
+.pitch-wrapper.goal-picking::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(24, 6, 46, 0.35);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.pitch-wrapper.goal-picking .player-node {
+  z-index: 4;
+}
+
+
+
+#btnSelectAssist:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  border-color: #27272a !important;
+  background: #18181b !important;
+  color: #71717a !important;
+}
+
+/* Eenmalige GOAL-sweep met confetti */
+.goal-sweep-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 90;
+  overflow: hidden;
+}
+
+@keyframes goalPopCenter {
+  0% {
+    transform: scale(0.78);
+    opacity: 0;
+  }
+  18% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+  28% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  82% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+}
+
+.goal-sweep-banner {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0 16px;
+  pointer-events: none;
+  animation: goalPopCenter 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+ 
+.goal-sweep-text {
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #16a34a, #facc15, #16a34a);
+  color: #09090b;
+  border: 3px solid #ffffff;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+
+@keyframes confettiBurst {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--dx, 0px), var(--dy, 180px), 0) rotate(var(--rot, 240deg)) scale(0.75);
+    opacity: 0;
+  }
+}
+
+.goal-confetti-piece {
+  position: absolute;
+  top: 32%;
+  width: 10px;
+  height: 16px;
+  border-radius: 2px;
+  animation: confettiBurst 1.15s ease-out forwards;
+}
+ 
+
+ 
+.goal-step-banner {
+  background: #052e16;
+  border: 1.5px solid #4ade80;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.goal-step-title {
+  font-size: 14px;
+  font-weight: 900;
+  color: #4ade80;
+}
+
+.goal-step-sub {
+  font-size: 12px;
+  font-weight: 800;
+  color: #e4e4e7;
+  margin-top: 2px;
+}
+
  
   /* Tabs: Setup & Playing Time */
   .tab-view { display: none; padding: 12px; flex: 1; }
@@ -945,7 +1123,8 @@ let state = {
   sport: "football",
   formationType: "11v11_433",
   formationCategory: "11v11",
-  simSpeed: 1
+  simSpeed: 1,
+ celebration: true
 };
 
 
@@ -1706,7 +1885,45 @@ function renderHeader() {
 }
  
  
+function triggerGoalSweep() {
+  if (state.celebration === false) return;
+  document.querySelector(".goal-sweep-layer")?.remove();
+
+  const layer = document.createElement("div");
+  layer.className = "goal-sweep-layer";
+
+  const banner = document.createElement("div");
+  banner.className = "goal-sweep-banner";
+  banner.innerHTML = `<div class="goal-sweep-text">GGGGOOOAALLL!!!</div>`;
+  layer.appendChild(banner);
+
+  const colors = ["#facc15", "#4ade80", "#38bdf8", "#f472b6", "#fb923c", "#ffffff"];
+  for (let i = 0; i < 50; i++) {
+    const piece = document.createElement("span");
+    piece.className = "goal-confetti-piece";
+    const leftPct = 6 + ((i * 19) % 88);
+    const dx = ((i % 2 === 0 ? 1 : -1) * (20 + ((i * 23) % 110))) + "px";
+    const dy = (85 + ((i * 29) % 195)) + "px";
+    const rot = ((i % 2 === 0 ? 1 : -1) * (150 + ((i * 41) % 280))) + "deg";
+    piece.style.left = leftPct + "%";
+    piece.style.background = colors[i % colors.length];
+    piece.style.setProperty("--dx", dx);
+    piece.style.setProperty("--dy", dy);
+    piece.style.setProperty("--rot", rot);
+    piece.style.animationDelay = ((i % 8) * 0.035) + "s";
+    layer.appendChild(piece);
+  }
+
+  document.body.appendChild(layer);
+  setTimeout(() => layer.remove(), 1450);
+}
+
 function renderSubControlBar() {
+  const barEl = document.getElementById("subControlBar");
+  if (!barEl) return;
+
+  barEl.classList.remove("goal-active");
+
   const sportCfg = SPORTS_CONFIG[state.sport] || SPORTS_CONFIG.football;
   const formCfg = sportCfg.formations[state.formationType];
   const formLabel = formCfg ? formCfg.name : "";
@@ -1736,13 +1953,13 @@ function renderSubControlBar() {
     `;
   }
 
-  document.getElementById("subControlBar").innerHTML = `
+  barEl.innerHTML = `
     <button class="formation-pill-btn" onclick="openQuickFormationModal()">${formLabel}</button>
     <div class="clock-controls-center">${clockButtonsHtml}</div>
     <div class="sport-badge-label">${sportLabel}</div>
   `;
 }
-
+ 
 function renderBlocks() {
   const bar = document.getElementById("blocksBar");
   const keys = Object.keys(LINEUPS).map(Number).sort((a, b) => a - b);
@@ -1806,6 +2023,11 @@ function getFieldBadgeText(pos, playerName) {
 }
  
 function renderPitchAndBench() {
+  const pitchWrapper = document.getElementById("pitchWrapper");
+  if (pitchWrapper) {
+    pitchWrapper.classList.toggle("goal-picking", Boolean(goalPickMode));
+  }
+
   const fieldPlayers = getDisplayedField();
   const pitchEl = document.getElementById("pitchPlayers");
 
@@ -1866,6 +2088,7 @@ function handlePlayerTap(name) {
     }
     goalPickMode = null;
     renderPitchAndBench();
+    renderSubControlBar();
     updateGoalModalUI();
     const modalBox = document.querySelector("#spiritGoalModal .modal-box");
     if (modalBox) modalBox.scrollTop = 0;
@@ -1902,7 +2125,7 @@ function handlePlayerTap(name) {
   saveState();
   renderAll();
 }
-
+ 
 function renderSetupTab() {
   if (typeof SPORTS_CONFIG === "undefined") return;
   const sportCfg = SPORTS_CONFIG[state.sport] || SPORTS_CONFIG.football;
@@ -2002,7 +2225,10 @@ function renderSetupTab() {
   }).join("");
 
   const speedStateText = state.simSpeed === 30 ? t("onLabel") : t("offLabel");
+const celebrationOn = state.celebration !== false;
+  const celebrationStateText = celebrationOn ? t("onLabel") : t("offLabel");
 
+ 
   document.getElementById("tab-setup").innerHTML = `
     ${sportAndFormationCardHtml}
 
@@ -2054,6 +2280,13 @@ function renderSetupTab() {
       <div class="setup-step-label">${t("simSpeedTitle")}</div>
       <button type="button" class="choice-chip ${state.simSpeed === 30 ? 'active' : ''}" style="width:100%;" onclick="toggleSimSpeed()">
         ${t("simSpeedBtn", { state: speedStateText })}
+      </button>
+    </div>
+
+<div class="setup-card">
+      <div class="setup-step-label">${t("celebrationTitle")}</div>
+      <button type="button" class="choice-chip ${celebrationOn ? 'active' : ''}" style="width:100%;" onclick="toggleCelebration()">
+        ${t("celebrationBtn", { state: celebrationStateText })}
       </button>
     </div>
 
@@ -2324,6 +2557,13 @@ function toggleSimSpeed() {
   renderSetupTab();
 }
 
+function toggleCelebration() {
+  state.celebration = state.celebration === false ? true : false;
+  saveState();
+  renderSetupTab();
+}
+
+ 
 function openInfoModal() { updateSpeedButtonUI(); document.getElementById("infoModal").classList.add("open"); }
 function openTeamModal() {
   document.getElementById("teamNameInput").value = state.teamName || "My Team";
@@ -2502,9 +2742,13 @@ function confirmSpiritGoal() {
     assist: tempAssist,
     points: pts
   });
+  goalPickMode = null;
   saveState();
   closeModals();
+  renderPitchAndBench();
+  renderSubControlBar();
   renderHeader();
+ if (state.celebration !== false && typeof triggerGoalSweep === "function") triggerGoalSweep();
 }
 
 function removeSpiritGoal() {
@@ -2529,6 +2773,43 @@ function openOppGoalModal() {
   document.getElementById("oppGoalModal").classList.add("open");
 }
 
+function isGoalFlowActive() {
+  const modalOpen = Boolean(document.getElementById("spiritGoalModal")?.classList.contains("open"));
+  return Boolean(goalPickMode) || modalOpen;
+}
+
+function getGoalStepText() {
+  const min = Math.floor((Number(state.elapsedSec) || 0) / 60);
+  if (goalPickMode === "scorer") {
+    return {
+      badge: `GOAL · ${min}'`,
+      step: "Stap 1/2: Kies doelpuntenmaker op het veld",
+      detail: "Tik een speler aan om terug te keren"
+    };
+  }
+  if (goalPickMode === "assist") {
+    return {
+      badge: `GOAL · ${min}'`,
+      step: "Stap 2/2: Kies assist op het veld",
+      detail: "Of sluit en kies Geen assist"
+    };
+  }
+  return {
+    badge: `GOAL · ${min}'`,
+    step: tempScorer ? "Stap 2/2: Assist optioneel of opslaan" : "Stap 1/2: Maker kiezen of direct opslaan",
+    detail: `Maker: ${tempScorer || "—"} · Assist: ${(!tempAssist || tempAssist === "None") ? "Geen" : tempAssist}`
+  };
+}
+
+function cancelGoalFlow() {
+  goalPickMode = null;
+  tempScorer = null;
+  tempAssist = "None";
+  document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open"));
+  renderAll();
+}
+
+ 
 function changeOppScore(delta) {
   if (delta > 0) {
     const pts = isBasketball() ? delta : 1;
@@ -2561,33 +2842,44 @@ function closeModals(e) {
 let goalPickMode = null; // 'scorer' | 'assist' | null
 
 function updateGoalModalUI() {
+  document.getElementById("goalStepBanner")?.remove();
+
   const scorerBtn = document.getElementById("btnSelectScorer");
   const assistBtn = document.getElementById("btnSelectAssist");
   const statusEl = document.getElementById("goalPickerStatus");
+  const hasScorer = Boolean(tempScorer);
+
+  if (!hasScorer && tempAssist && tempAssist !== "None") {
+    tempAssist = "None";
+  }
 
   if (scorerBtn) {
-    scorerBtn.style.borderColor = tempScorer ? "#4ade80" : "#3f3f46";
-    scorerBtn.style.background = tempScorer ? "#052e16" : "#27272a";
+    scorerBtn.style.borderColor = hasScorer ? "#4ade80" : "#3f3f46";
+    scorerBtn.style.background = hasScorer ? "#052e16" : "#27272a";
   }
   if (assistBtn) {
-    assistBtn.style.borderColor = (tempAssist && tempAssist !== "None") ? "#4ade80" : "#3f3f46";
-    assistBtn.style.background = (tempAssist && tempAssist !== "None") ? "#052e16" : "#27272a";
+    assistBtn.disabled = !hasScorer;
+    assistBtn.style.borderColor = (hasScorer && tempAssist && tempAssist !== "None") ? "#4ade80" : "#3f3f46";
+    assistBtn.style.background = (hasScorer && tempAssist && tempAssist !== "None") ? "#052e16" : "#27272a";
   }
- if (statusEl) {
-  const assistLabel = (!tempAssist || tempAssist === "None") ? t("assistNone") : tempAssist;
-  statusEl.textContent = t("goalPickerStatus", {
-    scorer: tempScorer || "—",
-    assist: assistLabel
-  });
+  if (statusEl) {
+    const assistLabel = (!tempAssist || tempAssist === "None") ? t("assistNone") : tempAssist;
+    statusEl.textContent = t("goalPickerStatus", {
+      scorer: tempScorer || "—",
+      assist: assistLabel
+    });
+  }
 }
-}
+ 
 
 function startGoalFieldPick(mode) {
+  if (mode === "assist" && !tempScorer) return;
   goalPickMode = mode;
   state.selectedPlayer = null;
   const modalEl = document.getElementById("spiritGoalModal");
   if (modalEl) modalEl.classList.remove("open");
   renderPitchAndBench();
+  renderSubControlBar();
 }
 
 function closeGoalModalReset() {
