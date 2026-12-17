@@ -973,7 +973,7 @@
     <div class="modal-box" onclick="event.stopPropagation()">
       <div class="modal-title">Team Name</div>
       <label style="font-size:12px;color:#a1a1aa;margin-bottom:4px;display:block;">Team name:</label>
-      <input type="text" id="teamNameInput" class="add-input" style="width:100%;margin-bottom:14px;" placeholder="E.g. My Team">
+      <input type="text" id="teamNameInput" class="add-input" style="width:100%;margin-bottom:14px;">
 
       <button class="modal-btn green" onclick="saveTeamSettings()">Save</button>
       <button class="modal-btn" onclick="closeModals()">Close</button>
@@ -1109,22 +1109,21 @@ let state = {
   spiritScore: 0,
   oppScore: 0,
 
- isHome: true,
+  isHome: true,
   clubName: "",
-  teamName: "My Team",
+  teamName: "",
   oppClub: "",
   oppTeam: "",
   status: "Ready",
   elapsedSec: 0,
   lastTick: null,
   goals: [],
-  teamName: "My Team",
   customLogo: "app-icon.png",
   sport: "football",
   formationType: "11v11_433",
   formationCategory: "11v11",
   simSpeed: 1,
- celebration: true
+  celebration: true
 };
 
 
@@ -1157,7 +1156,7 @@ function handleSaveMatchClick() {
     sport: state.sport || "football",
     isHome: Boolean(state.isHome),
     ownClub: (state.clubName || "").trim(),
-    ownTeam: (state.teamName || "My Team").trim(),
+    ownTeam: (state.teamName || "").trim(),
     oppClub: (state.oppClub || "").trim(),
     oppTeam: (state.oppTeam || "").trim(),
     ownScore: Number(state.spiritScore) || 0,
@@ -1429,25 +1428,32 @@ function renderSeasonView() {
         </div>`).join("")
     : `<div style="color:#71717a;font-weight:800;font-size:13px;">${t("noSavedMinutesYet")}</div>`;
 
+  const fallbackTeam = t("defaultTeamName");
   const fallbackOpp = t("defaultOpponentName");
   const savedListHtml = matches.length
     ? matches.map(m => {
         const ownS = Number(m.ownScore) || 0;
         const oppS = Number(m.oppScore) || 0;
+        const ownName = [m.ownClub, m.ownTeam].filter(Boolean).join(" ").trim() || fallbackTeam;
         const oppName = [m.oppClub, m.oppTeam].filter(Boolean).join(" ").trim() || fallbackOpp;
+        const isHome = m.isHome !== false;
+        const leftName = isHome ? ownName : oppName;
+        const rightName = isHome ? oppName : ownName;
+        const leftScore = isHome ? ownS : oppS;
+        const rightScore = isHome ? oppS : ownS;
         const dateStr = m.date ? new Date(m.date).toLocaleDateString() : "";
         const resClass = ownS > oppS ? "for" : (ownS < oppS ? "against" : "draw");
         return `
           <div class="goal-row ${resClass}">
             <div style="min-width:0;">
-              <div style="color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">vs ${oppName} · ${ownS} - ${oppS}</div>
+              <div style="color:#ffffff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${leftName} - ${rightName} · ${leftScore} - ${rightScore}</div>
               <div style="font-size:11px;color:#a1a1aa;">${dateStr}</div>
             </div>
             <button type="button" class="del-chip" style="padding:4px 8px;font-size:11px;" onclick="handleDeleteMatch('${m.id}')">✕</button>
           </div>`;
       }).join("")
     : `<div style="color:#71717a;font-weight:800;font-size:13px;">${t("noSavedMatchesYet")}</div>`;
-
+ 
   const matchWord = totalMatches === 1 ? t("matchSingular") : t("matchPlural");
 
   container.innerHTML = `
@@ -1736,7 +1742,7 @@ state.oppTeam = typeof state.oppTeam === "string" ? state.oppTeam : "";
       if (state.status === "Lopend") state.status = "Live";
       if (state.status === "Pauze") state.status = "Paused";
       if (state.status === "Einde") state.status = "Full Time";
-      if (!state.teamName || state.teamName === "Mijn Team") state.teamName = "My Team";
+      if (!state.teamName) state.teamName = t("defaultTeamName"); 
       if (!state.customLogo || state.customLogo === "IMG_0119.jpeg") state.customLogo = "app-icon.png";
     }
   } catch(e) {}
@@ -1834,8 +1840,8 @@ function renderHeader() {
   const timeFormatted = formatTimeMMSS(state.elapsedSec);
   const statusClass = state.status === "Live" ? "running" : (state.status === "Full Time" ? "ended" : "");
   const statusText = typeof getStatusLabel === "function" ? getStatusLabel(state.status) : state.status;
-  const fallbackTeam = typeof t === "function" ? t("defaultTeamName") : "My Team";
-  const fallbackOpp = typeof t === "function" ? t("defaultOpponentName") : "Opponent";
+  const fallbackTeam = t("defaultTeamName");
+const fallbackOpp = t("defaultOpponentName");
   const teamLabel = getDisplayTeamLabel(state.clubName, state.teamName, fallbackTeam);
   const oppLabel = getDisplayTeamLabel(state.oppClub, state.oppTeam, fallbackOpp);
 
@@ -2295,8 +2301,8 @@ const celebrationOn = state.celebration !== false;
       <div style="display:flex;flex-direction:column;gap:8px;">
         <button type="button" class="choice-chip" style="width:100%;" onclick="openSupportModal()">${t("supportBtn")}</button>
         <a href="https://danielvs69.github.io/dvs/" target="_blank" rel="noopener" class="choice-chip" style="width:100%;text-decoration:none;display:flex;align-items:center;justify-content:center;">${t("websiteBtn")}</a>
-        <a href="https://danielvs69.github.io/dvs/privacy.html" target="_blank" rel="noopener" class="choice-chip" style="width:100%;text-decoration:none;display:flex;align-items:center;justify-content:center;">${t("privacyBtn")}</a>
-        <a href="https://play.google.com/store/apps/details?id=app.dapitch.twa" target="_blank" rel="noopener" class="choice-chip gold active" style="width:100%;text-decoration:none;display:flex;align-items:center;justify-content:center;">${t("reviewBtn")}</a>
+      <a href="${t("privacyUrl")}" target="_blank" rel="noopener noreferrer" class="choice-chip" style="width:100%;text-decoration:none;display:flex;align-items:center;justify-content:center;">${t("privacyBtn")}</a>
+      <a href="https://play.google.com/store/apps/details?id=app.dapitch.twa" target="_blank" rel="noopener" class="choice-chip gold active" style="width:100%;text-decoration:none;display:flex;align-items:center;justify-content:center;">${t("reviewBtn")}</a>
       </div>
     </div>
 
@@ -2516,7 +2522,7 @@ function updateMatchMetaFields() {
   const oppTeamEl = document.getElementById("setupOppTeam");
 
   if (clubEl) state.clubName = clubEl.value.trim();
-  if (teamEl) state.teamName = teamEl.value.trim() || "My Team";
+ if (teamEl) state.teamName = teamEl.value.trim() || t("defaultTeamName");
   if (oppClubEl) state.oppClub = oppClubEl.value.trim();
   if (oppTeamEl) state.oppTeam = oppTeamEl.value.trim();
 
@@ -2566,8 +2572,10 @@ function toggleCelebration() {
  
 function openInfoModal() { updateSpeedButtonUI(); document.getElementById("infoModal").classList.add("open"); }
 function openTeamModal() {
-  document.getElementById("teamNameInput").value = state.teamName || "My Team";
-  document.getElementById("modalLogoPreview").innerHTML = getLogoHTML();
+  const inputEl = document.getElementById("teamNameInput");
+  if (inputEl) inputEl.value = state.teamName || "";
+  const previewEl = document.getElementById("modalLogoPreview");
+  if (previewEl) previewEl.innerHTML = getLogoHTML();
   document.getElementById("teamModal").classList.add("open");
 }
 function saveTeamSettings() {
@@ -2738,7 +2746,8 @@ function confirmSpiritGoal() {
   state.goals.push({
     team: "spirit",
     min,
-    scorer: tempScorer || state.teamName,
+
+   scorer: tempScorer || getDisplayTeamLabel(state.clubName, state.teamName, t("defaultTeamName")),
     assist: tempAssist,
     points: pts
   });
@@ -2815,7 +2824,8 @@ function changeOppScore(delta) {
     const pts = isBasketball() ? delta : 1;
     state.oppScore += pts;
     const min = Math.floor(state.elapsedSec / 60);
-    state.goals.push({ team: "opp", min, scorer: "Opponent", assist: "None", points: pts });
+    const oppLabel = getDisplayTeamLabel(state.oppClub, state.oppTeam, t("defaultOpponentName"));
+    state.goals.push({ team: "opp", min, scorer: oppLabel, assist: "None", points: pts });
   } else if (delta < 0 && state.oppScore > 0) {
     let removedPts = 1;
     for (let i = state.goals.length - 1; i >= 0; i--) {
@@ -2987,19 +2997,27 @@ function closeSupportModal() {
  
 function buildTimelineData() {
   let homeS = 0, awayS = 0;
+  const fallbackTeam = getDisplayTeamLabel(state.clubName, state.teamName, t("defaultTeamName"));
+  const fallbackOpp = getDisplayTeamLabel(state.oppClub, state.oppTeam, t("defaultOpponentName"));
+
   return state.goals.map(g => {
     const isSpirit = !g.team || g.team === "spirit";
     const isHomeGoal = (state.isHome && isSpirit) || (!state.isHome && !isSpirit);
     const pts = isBasketball() ? getScorePoints(g) : 1;
     if (isHomeGoal) homeS += pts; else awayS += pts;
-    const scorerLabel = (g.scorer === "Tegenstander") ? "Opponent" : g.scorer;
+
+    const rawScorer = (g.scorer || "").trim();
+    const scorerLabel = !isSpirit
+      ? (!rawScorer || rawScorer === "Opponent" || rawScorer === "Tegenstander" ? fallbackOpp : rawScorer)
+      : (!rawScorer || rawScorer === "My Team" || rawScorer === "Mijn Team" ? fallbackTeam : rawScorer);
+
     return { ...g, scorer: scorerLabel, isSpirit, isHomeGoal, points: pts, scoreStr: `${homeS}-${awayS}` };
   });
 }
 
 function openSummaryModal() {
-  const teamLabel = getDisplayTeamLabel(state.clubName, state.teamName, "My Team");
-  const oppLabel = getDisplayTeamLabel(state.oppClub, state.oppTeam, "Opponent");
+  const teamLabel = getDisplayTeamLabel(state.clubName, state.teamName, t("defaultTeamName"));
+  const oppLabel = getDisplayTeamLabel(state.oppClub, state.oppTeam, t("defaultOpponentName"));
   const leftName = state.isHome ? teamLabel : oppLabel;
   const rightName = state.isHome ? oppLabel : teamLabel;
   const leftScore = state.isHome ? state.spiritScore : state.oppScore;
@@ -3063,7 +3081,7 @@ function drawRoundedRect(ctx, x, y, w, h, r) {
 
  
 async function shareLineup() {
-  const teamLabel = state.teamName || t("defaultTeamName");
+  const teamLabel = getDisplayTeamLabel(state.clubName, state.teamName, t("defaultTeamName"));
   const blockMin = state.previewBlock !== null ? state.previewBlock : state.activeBlock;
   const fieldPlayers = getDisplayedField();
   const benchPlayers = state.players.filter(p => !state.absent.includes(p) && !fieldPlayers.includes(p)).sort((a, b) => (state.minutes[a] || 0) - (state.minutes[b] || 0));
@@ -3107,8 +3125,8 @@ async function shareLineup() {
 }
 
 async function shareMatchSummary() {
-  const teamLabel = getDisplayTeamLabel(state.clubName, state.teamName, "My Team");
-  const oppLabel = getDisplayTeamLabel(state.oppClub, state.oppTeam, "Opponent");
+  const teamLabel = getDisplayTeamLabel(state.clubName, state.teamName, t("defaultTeamName"));
+  const oppLabel = getDisplayTeamLabel(state.oppClub, state.oppTeam, t("defaultOpponentName"));
   const leftName = state.isHome ? teamLabel : oppLabel;
   const rightName = state.isHome ? oppLabel : teamLabel;
   const leftScore = state.isHome ? state.spiritScore : state.oppScore;
