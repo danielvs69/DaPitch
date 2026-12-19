@@ -14,16 +14,21 @@
       "src": "app-icon-640.png",
       "sizes": "640x640",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
+    },
+    {
+      "src": "app-icon-640.png",
+      "sizes": "640x640",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "app-icon.png",
       "sizes": "320x320",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ],
-  
   "screenshots": [
     {
       "src": "Screenshot1.png",
@@ -72,7 +77,6 @@
       "sizes": "1206x2436",
       "type": "image/png",
       "form_factor": "narrow"
-    },
-    
+    }
   ]
 }
