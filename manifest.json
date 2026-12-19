@@ -48,7 +48,8 @@
       "sizes": "1206x2436",
       "type": "image/png",
       "form_factor": "narrow"
-         {
+    },
+    {
       "src": "Screenshot5.png",
       "sizes": "1189x2451",
       "type": "image/png",
@@ -71,7 +72,7 @@
       "sizes": "1206x2436",
       "type": "image/png",
       "form_factor": "narrow"
-    }
-    }
+    },
+    
   ]
 }
