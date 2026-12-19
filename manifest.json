@@ -22,6 +22,19 @@
       "type": "image/png",
       "purpose": "maskable"
     },
+   {
+      "src": "app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    
     {
       "src": "app-icon.png",
       "sizes": "320x320",
@@ -32,49 +45,49 @@
   "screenshots": [
     {
       "src": "Screenshot1.png",
-      "sizes": "1189x2451",
+      "sizes": "1290x2796",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
       "src": "Screenshot2.png",
-      "sizes": "1206x2481",
+      "sizes": "1290x2796",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
       "src": "Screenshot3.png",
-      "sizes": "1206x2436",
+      "sizes": "1290x2796",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
       "src": "Screenshot4.png",
-      "sizes": "1206x2436",
+      "sizes": "1290x2796",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
       "src": "Screenshot5.png",
-      "sizes": "1189x2451",
+      "sizes": "1290x2796",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
       "src": "Screenshot6.png",
-      "sizes": "1206x2481",
+      "sizes": "1290x2796",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
       "src": "Screenshot7.png",
-      "sizes": "1206x2436",
+      "sizes": "1290x2796",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
       "src": "Screenshot8.png",
-      "sizes": "1206x2436",
+      "sizes": "1290x2796",
       "type": "image/png",
       "form_factor": "narrow"
     }
