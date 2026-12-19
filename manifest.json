@@ -26,28 +26,52 @@
   
   "screenshots": [
     {
-      "src": "screenshot1.png",
+      "src": "Screenshot1.png",
       "sizes": "1189x2451",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
-      "src": "screenshot2.png",
+      "src": "Screenshot2.png",
       "sizes": "1206x2481",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
-      "src": "screenshot3.png",
+      "src": "Screenshot3.png",
       "sizes": "1206x2436",
       "type": "image/png",
       "form_factor": "narrow"
     },
     {
-      "src": "screenshot4.png",
+      "src": "Screenshot4.png",
       "sizes": "1206x2436",
       "type": "image/png",
       "form_factor": "narrow"
+         {
+      "src": "Screenshot5.png",
+      "sizes": "1189x2451",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "Screenshot6.png",
+      "sizes": "1206x2481",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "Screenshot7.png",
+      "sizes": "1206x2436",
+      "type": "image/png",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "Screenshot8.png",
+      "sizes": "1206x2436",
+      "type": "image/png",
+      "form_factor": "narrow"
+    }
     }
   ]
 }
