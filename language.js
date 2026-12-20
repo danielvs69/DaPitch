@@ -39,6 +39,7 @@ const TRANSLATIONS = {
     defaultOpponentName: "Opponent",
 
     // Setup tab
+    bannerMessage: "Merry Christmas from Da Pitch!",
     setupSectionSportFormation: "1. Sport & Formation",
     setupSportLabel: "Sport",
     setupFormatLabel: "Format",
@@ -77,6 +78,7 @@ const TRANSLATIONS = {
     copyright: "© 2026 Daniel van Soest. All rights reserved.",
     versionPrefix: "Version {version}",
     whatsNewTitle: "What's New",
+    whatsNewText: "• Starts directly on Setup for quick match prep<br>• Match layout updated<br>• Stats layout updated and save matches into season",
 
     // Match & Stats
     matchOverview: "Match Overview",
@@ -173,6 +175,7 @@ const TRANSLATIONS = {
     defaultOpponentName: "Rival",
 
     // Setup tab
+    bannerMessage: "¡Feliz Navidad de parte de Da Pitch!",
     setupSectionSportFormation: "1. Deporte y formación",
     setupSportLabel: "Deporte",
     setupFormatLabel: "Formato",
@@ -211,6 +214,7 @@ const TRANSLATIONS = {
     copyright: "© 2026 Daniel van Soest. Todos los derechos reservados.",
     versionPrefix: "Versión {version}",
     whatsNewTitle: "Novedades",
+    whatsNewText: "• Inicia directamente en Setup para preparar el partido<br>• Diseño de partido actualizado<br>• Diseño de estadísticas actualizado y guardar partidos en la temporada",
 
     // Match & Stats
     matchOverview: "Resumen del partido",
@@ -307,6 +311,7 @@ const TRANSLATIONS = {
     defaultOpponentName: "Adversário",
 
     // Setup tab
+    bannerMessage: "Feliz Natal da equipa Da Pitch!",
     setupSectionSportFormation: "1. Modalidade e formação",
     setupSportLabel: "Modalidade",
     setupFormatLabel: "Formato",
@@ -345,6 +350,7 @@ const TRANSLATIONS = {
     copyright: "© 2026 Daniel van Soest. Todos os direitos reservados.",
     versionPrefix: "Versão {version}",
     whatsNewTitle: "Novidades",
+    whatsNewText: "• Inicia diretamente no Setup para preparar o jogo<br>• Layout do jogo atualizado<br>• Layout de estatísticas atualizado e guardar jogos na época",
 
     // Match & Stats
     matchOverview: "Resumo do jogo",
@@ -441,6 +447,7 @@ const TRANSLATIONS = {
     defaultOpponentName: "Gegner",
 
     // Setup tab
+    bannerMessage: "Frohe Weihnachten von Da Pitch!",
     setupSectionSportFormation: "1. Sportart & Formation",
     setupSportLabel: "Sportart",
     setupFormatLabel: "Format",
@@ -479,6 +486,7 @@ const TRANSLATIONS = {
     copyright: "© 2026 Daniel van Soest. Alle Rechte vorbehalten.",
     versionPrefix: "Version {version}",
     whatsNewTitle: "Neuigkeiten",
+    whatsNewText: "• Startet direkt im Setup für die schnelle Vorbereitung<br>• Spiel-Layout aktualisiert<br>• Statistik-Layout aktualisiert und Spiele in der Saison speichern",
 
     // Match & Stats
     matchOverview: "Spielübersicht",
@@ -575,6 +583,7 @@ const TRANSLATIONS = {
     defaultOpponentName: "Tegenstander",
 
     // Setup tab
+    bannerMessage: "Vrolijk kerstfeest namens Da Pitch!",
     setupSectionSportFormation: "1. Sport & Formatie",
     setupSportLabel: "Sport",
     setupFormatLabel: "Vorm",
@@ -613,6 +622,7 @@ const TRANSLATIONS = {
     copyright: "© 2026 Daniel van Soest. Alle rechten voorbehouden.",
     versionPrefix: "Versie {version}",
     whatsNewTitle: "Nieuw",
+    whatsNewText: "• Start direct op Setup voor snelle voorbereiding<br>• Wedstrijd-indeling bijgewerkt<br>• Stats-indeling bijgewerkt en wedstrijden opslaan in seizoen",
 
     // Match & Stats
     matchOverview: "Wedstrijdoverzicht",
@@ -709,6 +719,7 @@ fr: {
     defaultOpponentName: "Adversaire",
 
     // Setup tab
+  bannerMessage: "Joyeux Noël de la part de Da Pitch !",
     setupSectionSportFormation: "1. Sport et formation",
     setupSportLabel: "Sport",
     setupFormatLabel: "Format",
@@ -747,6 +758,7 @@ fr: {
   copyright: "© 2026 Daniel van Soest. Tous droits réservés.",
     versionPrefix: "Version {version}",
     whatsNewTitle: "Nouveautés",
+  whatsNewText: "• Démarre directement sur Setup pour préparer le match<br>• Mise en page du match mise à jour<br>• Mise en page des stats mise à jour et enregistrer les matchs dans la saison",
 
     // Match & Stats
     matchOverview: "Aperçu du match",
@@ -843,6 +855,7 @@ fr: {
     defaultOpponentName: "Lawan",
 
     // Setup tab
+    bannerMessage: "Selamat Natal dari Da Pitch!",
     setupSectionSportFormation: "1. Olahraga & Formasi",
     setupSportLabel: "Olahraga",
     setupFormatLabel: "Format",
@@ -881,6 +894,7 @@ fr: {
     copyright: "© 2026 Daniel van Soest. Hak cipta dilindungi undang-undang.",
     versionPrefix: "Versi {version}",
     whatsNewTitle: "Yang baru",
+    whatsNewText: "• Mulai langsung di Setup untuk persiapan cepat<br>• Tata letak pertandingan diperbarui<br>• Tata letak statistik diperbarui dan simpan pertandingan ke musim",
 
     // Match & Stats
     matchOverview: "Ringkasan pertandingan",
@@ -977,6 +991,7 @@ fr: {
     defaultOpponentName: "Avversario",
 
     // Setup tab
+    bannerMessage: "Buon Natale da Da Pitch!",
     setupSectionSportFormation: "1. Sport e formazione",
     setupSportLabel: "Sport",
     setupFormatLabel: "Formato",
@@ -1015,6 +1030,7 @@ fr: {
     copyright: "© 2026 Daniel van Soest. Tutti i diritti riservati.",
     versionPrefix: "Versione {version}",
     whatsNewTitle: "Novità",
+    whatsNewText: "• Avvio diretto su Setup per preparare la partita<br>• Layout partita aggiornato<br>• Layout statistiche aggiornato e salva partite nella stagione",
 
     // Match & Stats
     matchOverview: "Riepilogo partita",
@@ -1111,6 +1127,7 @@ tr: {
     defaultOpponentName: "Rakip",
 
     // Setup tab
+  bannerMessage: "Da Pitch'ten mutlu Noeller!",
     setupSectionSportFormation: "1. Spor ve diziliş",
     setupSportLabel: "Spor",
     setupFormatLabel: "Format",
@@ -1149,6 +1166,7 @@ tr: {
   copyright: "© 2026 Daniel van Soest. Tüm hakları saklıdır.",
     versionPrefix: "Sürüm {version}",
     whatsNewTitle: "Yenilikler",
+  whatsNewText: "• Hızlı hazırlık için doğrudan Setup'ta başlar<br>• Maç düzeni güncellendi<br>• İstatistik düzeni güncellendi ve maçları sezona kaydet",
 
     // Match & Stats
     matchOverview: "Maç özeti",
@@ -1245,6 +1263,7 @@ pl: {
     defaultOpponentName: "Przeciwnik",
 
     // Setup tab
+  bannerMessage: "Wesołych Świąt od zespołu Da Pitch!",
     setupSectionSportFormation: "1. Sport i ustawienie",
     setupSportLabel: "Sport",
     setupFormatLabel: "Format",
@@ -1283,6 +1302,7 @@ pl: {
   copyright: "© 2026 Daniel van Soest. Wszelkie prawa zastrzeżone.",
     versionPrefix: "Wersja {version}",
     whatsNewTitle: "Co nowego",
+  whatsNewText: "• Startuje bezpośrednio w Setupie do szybkiego przygotowania<br>• Zaktualizowano układ meczu<br>• Zaktualizowano układ statystyk i zapisuj mecze w sezonie",
 
     // Match & Stats
     matchOverview: "Przegląd meczu",
@@ -1379,6 +1399,7 @@ ar: {
     defaultOpponentName: "المنافس",
 
     // Setup tab
+  bannerMessage: "عيد ميلاد مجيد من Da Pitch!",
     setupSectionSportFormation: "١. الرياضة والتشكيل",
     setupSportLabel: "الرياضة",
     setupFormatLabel: "النظام",
@@ -1417,6 +1438,7 @@ ar: {
   copyright: "© 2026 Daniel van Soest. جميع الحقوق محفوظة.",
     versionPrefix: "الإصدار {version}",
     whatsNewTitle: "ما الجديد",
+  whatsNewText: "• يبدأ مباشرة في الإعداد للتحضير السريع<br>• تحديث تخطيط المباراة<br>• تحديث تخطيط الإحصائيات وحفظ المباريات في الموسم",
 
     // Match & Stats
     matchOverview: "ملخص المباراة",
