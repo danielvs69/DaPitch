@@ -119,6 +119,12 @@ const TRANSLATIONS = {
     noSavedMinutesYet: "No saved match minutes yet",
     savedMatchesTitle: "7. Saved Matches",
     noSavedMatchesYet: "No saved matches yet",
+    friendlyInclSeasonBadge: "Friendly · In season",
+  friendlyExclSeasonBadge: "Friendly · Excl. season",
+includeInSeasonBtn: "Count in season",
+excludeFromSeasonBtn: "Exclude from season",
+clearSeasonBtn: "Clear Season",
+confirmClearSeason: "WARNING: Clear the entire season?\n\nThis permanently deletes ALL saved matches (including friendlies) and resets all season statistics.",
 
     // Modals & prompts
     selectFormationTitle: "Select Formation",
@@ -261,6 +267,12 @@ const TRANSLATIONS = {
     noSavedMinutesYet: "Aún no hay minutos guardados",
     savedMatchesTitle: "7. Partidos guardados",
     noSavedMatchesYet: "Aún no hay partidos guardados",
+    friendlyInclSeasonBadge: "Amistoso · En temporada",
+friendlyExclSeasonBadge: "Amistoso · Fuera de temporada",
+includeInSeasonBtn: "Contar en temporada",
+excludeFromSeasonBtn: "Excluir de temporada",
+clearSeasonBtn: "Vaciar temporada",
+confirmClearSeason: "ADVERTENCIA: ¿Vaciar toda la temporada?\n\nEsto elimina permanentemente TODOS los partidos guardados (incluidos amistosos) y reinicia las estadísticas.",
 
     // Modals & prompts
     selectFormationTitle: "Elegir formación",
@@ -403,6 +415,12 @@ const TRANSLATIONS = {
     noSavedMinutesYet: "Ainda não há minutos guardados",
     savedMatchesTitle: "7. Jogos guardados",
     noSavedMatchesYet: "Ainda não há jogos guardados",
+    friendlyInclSeasonBadge: "Amigável · Na época",
+  friendlyExclSeasonBadge: "Amigável · Fora da época",
+includeInSeasonBtn: "Contar na época",
+excludeFromSeasonBtn: "Excluir da época",
+clearSeasonBtn: "Limpar época",
+confirmClearSeason: "AVISO: Limpar toda a época?\n\nIsto apaga permanentemente TODOS os jogos guardados (incluindo amigáveis) e reinicia as estatísticas.",
 
     // Modals & prompts
     selectFormationTitle: "Selecionar formação",
@@ -545,6 +563,12 @@ const TRANSLATIONS = {
     noSavedMinutesYet: "Noch keine Spielminuten gespeichert",
     savedMatchesTitle: "7. Gespeicherte Spiele",
     noSavedMatchesYet: "Noch keine Spiele gespeichert",
+    friendlyInclSeasonBadge: "Testspiel · In Saison",
+friendlyExclSeasonBadge: "Testspiel · Nicht in Saison",
+includeInSeasonBtn: "In Saison zählen",
+excludeFromSeasonBtn: "Aus Saison nehmen",
+clearSeasonBtn: "Saison leeren",
+confirmClearSeason: "WARNUNG: Gesamte Saison leeren?\n\nDadurch werden ALLE gespeicherten Spiele (inkl. Testspiele) dauerhaft gelöscht und die Saisonstatistik zurückgesetzt.",
 
     // Modals & prompts
     selectFormationTitle: "Formation wählen",
@@ -692,6 +716,12 @@ const TRANSLATIONS = {
     noSavedMinutesYet: "Nog geen opgeslagen wedstrijdminuten",
     savedMatchesTitle: "7. Opgeslagen wedstrijden",
     noSavedMatchesYet: "Nog geen opgeslagen wedstrijden",
+    friendlyInclSeasonBadge: "Oefen · In seizoen",
+   friendlyExclSeasonBadge: "Oefen · Buiten seizoen",
+includeInSeasonBtn: "Meetellen in seizoen",
+excludeFromSeasonBtn: "Buiten seizoen zetten",
+clearSeasonBtn: "Seizoen wissen",
+confirmClearSeason: "WAARSCHUWING: Het hele seizoen wissen?\n\nHiermee verwijder je permanent ALLE opgeslagen wedstrijden (inclusief oefenwedstrijden) en reset je alle seizoensstatistieken.",
 
     // Modals & prompts
     selectFormationTitle: "Kies formatie",
@@ -834,6 +864,12 @@ fr: {
     noSavedMinutesYet: "Aucune minute enregistrée",
     savedMatchesTitle: "7. Matchs enregistrés",
     noSavedMatchesYet: "Aucun match enregistré",
+  friendlyInclSeasonBadge: "Amical · En saison",
+friendlyExclSeasonBadge: "Amical · Hors saison",
+includeInSeasonBtn: "Compter en saison",
+excludeFromSeasonBtn: "Exclure de la saison",
+clearSeasonBtn: "Effacer la saison",
+confirmClearSeason: "ATTENTION : Effacer toute la saison ?\n\nCela supprime définitivement TOUS les matchs enregistrés (y compris amicaux) et réinitialise les statistiques.",
 
     // Modals & prompts
     selectFormationTitle: "Choisir la formation",
@@ -976,6 +1012,12 @@ fr: {
     noSavedMinutesYet: "Belum ada menit tersimpan",
     savedMatchesTitle: "7. Pertandingan tersimpan",
     noSavedMatchesYet: "Belum ada pertandingan tersimpan",
+    friendlyInclSeasonBadge: "Persahabatan · Di musim",
+ friendlyExclSeasonBadge: "Persahabatan · Luar musim",
+includeInSeasonBtn: "Hitung di musim",
+excludeFromSeasonBtn: "Keluarkan dari musim",
+clearSeasonBtn: "Hapus musim",
+confirmClearSeason: "PERINGATAN: Hapus seluruh musim?\n\nIni akan menghapus permanen SEMUA pertandingan tersimpan (termasuk persahabatan) dan mereset statistik musim.",
 
     // Modals & prompts
     selectFormationTitle: "Pilih formasi",
@@ -1118,6 +1160,12 @@ fr: {
     noSavedMinutesYet: "Nessun minuto salvato finora",
     savedMatchesTitle: "7. Partite salvate",
     noSavedMatchesYet: "Nessuna partita salvata finora",
+    friendlyInclSeasonBadge: "Amichevole · In stagione",
+ friendlyExclSeasonBadge: "Amichevole · Fuori stagione",
+includeInSeasonBtn: "Conta in stagione",
+excludeFromSeasonBtn: "Escludi da stagione",
+clearSeasonBtn: "Svuota stagione",
+confirmClearSeason: "ATTENZIONE: Svuotare l'intera stagione?\n\nEliminerà definitivamente TUTTE le partite salvate (incluse le amichevoli) e azzererà le statistiche.",
 
     // Modals & prompts
     selectFormationTitle: "Seleziona formazione",
@@ -1260,6 +1308,12 @@ tr: {
     noSavedMinutesYet: "Henüz kayıtlı maç dakikası yok",
     savedMatchesTitle: "7. Kaydedilen maçlar",
     noSavedMatchesYet: "Henüz kaydedilen maç yok",
+  friendlyInclSeasonBadge: "Hazırlık · Sezonda",
+friendlyExclSeasonBadge: "Hazırlık · Sezon dışı",
+includeInSeasonBtn: "Sezonda say",
+excludeFromSeasonBtn: "Sezon dışına al",
+clearSeasonBtn: "Sezonu temizle",
+confirmClearSeason: "UYARI: Tüm sezon temizlensin mi?\n\nBu işlem kayıtlı TÜM maçları (hazırlık maçları dahil) kalıcı olarak siler ve sezon istatistiklerini sıfırlar.",
 
     // Modals & prompts
     selectFormationTitle: "Diziliş seç",
@@ -1402,6 +1456,12 @@ pl: {
     noSavedMinutesYet: "Brak zapisanych minut meczowych",
     savedMatchesTitle: "7. Zapisane mecze",
     noSavedMatchesYet: "Brak zapisanych meczów",
+  friendlyInclSeasonBadge: "Towarzyski · W sezonie",
+friendlyExclSeasonBadge: "Towarzyski · Poza sezonem",
+includeInSeasonBtn: "Licz w sezonie",
+excludeFromSeasonBtn: "Wyklucz z sezonu",
+clearSeasonBtn: "Wyczyść sezon",
+confirmClearSeason: "OSTRZEŻENIE: Wyczyścić cały sezon?\n\nTo trwale usunie WSZYSTKIE zapisane mecze (w tym towarzyskie) i zresetuje statystyki sezonu.",
 
     // Modals & prompts
     selectFormationTitle: "Wybierz ustawienie",
@@ -1544,6 +1604,12 @@ ar: {
     noSavedMinutesYet: "لا توجد دقائق محفوظة بعد",
     savedMatchesTitle: "٧. المباريات المحفوظة",
     noSavedMatchesYet: "لا توجد مباريات محفوظة بعد",
+  friendlyInclSeasonBadge: "ودية · في الموسم",
+friendlyExclSeasonBadge: "ودية · خارج الموسم",
+includeInSeasonBtn: "احتساب في الموسم",
+excludeFromSeasonBtn: "استبعاد من الموسم",
+clearSeasonBtn: "مسح الموسم",
+confirmClearSeason: "تحذير: مسح الموسم بالكامل؟\n\nسيؤدي هذا إلى حذف جميع المباريات المحفوظة نهائياً (بما في ذلك الوديات) وإعادة ضبط إحصائيات الموسم.",
 
     // Modals & prompts
     selectFormationTitle: "اختر التشكيل",
